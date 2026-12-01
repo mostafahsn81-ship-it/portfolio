@@ -605,28 +605,3 @@ if (gbv) new IntersectionObserver((es, o) => {
 </script>
 </body>
 </html>
-/* Light mode: black, readable hero text */
-html[data-theme="light"] .hero::after{
-  background:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.55));
-}
-html[data-theme="light"] .hero h1,
-html[data-theme="light"] .hero .eyebrow,
-html[data-theme="light"] .hero .lead{
-  color:#000;
-}
-html[data-theme="light"] .hero .lead,
-html[data-theme="light"] .hero .eyebrow{
-  font-weight:500;
-}
-html[data-theme="light"] .hero .badge{
-  color:#000;
-  border-color:rgba(0,0,0,.35);
-  background:rgba(255,255,255,.7);
-}
-html[data-theme="light"] .hero .badge i{
-  background:#000;
-}
-html[data-theme="light"] .hero .btn.out{
-  color:#000;
-  border-color:rgba(0,0,0,.45);
-}
