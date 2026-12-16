@@ -31,6 +31,14 @@ html[data-theme="light"] #gear .card{background:rgba(255,255,255,.78)}
 html[data-theme="light"] .gearbg::after{background:linear-gradient(90deg,rgba(255,255,255,.94),rgba(255,255,255,.48))}
 html[dir="rtl"][data-theme="light"] .gearbg::after{background:linear-gradient(270deg,rgba(255,255,255,.94),rgba(255,255,255,.48))}
 html[data-theme="light"] .bokeh{opacity:.25}
+/* Light mode: the hero sits on the photo, so darken the scrim and keep its text white. */
+html[data-theme="light"] .hero::after{background:linear-gradient(90deg,rgba(9,9,11,.92),rgba(9,9,11,.72))}
+html[dir="rtl"][data-theme="light"] .hero::after{background:linear-gradient(270deg,rgba(9,9,11,.92),rgba(9,9,11,.72))}
+html[data-theme="light"] .hero h1,html[data-theme="light"] .hero .eyebrow,html[data-theme="light"] .hero .lead{color:#fff}
+html[data-theme="light"] .hero .badge{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12)}
+html[data-theme="light"] .hero .btn.out{color:#fff;border-color:rgba(255,255,255,.45)}
+html[data-theme="light"] .hero .btn.out:hover{color:#fff;border-color:#fff}
+html[data-theme="light"] .hero h1 mark{background-image:linear-gradient(135deg,#a9d3f7,#5b9bd9 55%,#3a7fc4)}
 .theme-toggle{padding:8px 11px;border:1px solid var(--ln);border-radius:10px;background:transparent;font-size:13px;min-width:42px}
 
 *{box-sizing:border-box;margin:0;padding:0}
