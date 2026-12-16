@@ -100,8 +100,8 @@ h2{font-size:clamp(26px,3.2vw,38px)}
 .car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
 .car figure{flex:0 0 clamp(180px,22vw,250px);aspect-ratio:3/4;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:var(--sf);cursor:zoom-in}
-.car img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.car figure:hover img{transform:scale(1.06)}
+.car img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.3,1),filter .5s}
+@media(hover:hover) and (pointer:fine){.car figure:hover img{transform:scale(1.07);filter:brightness(1.04)}.car figure:hover{box-shadow:0 16px 36px rgba(0,0,0,.34)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chips button{padding:8px 18px;border-radius:99px;border:1px solid var(--ln);background:transparent;font-size:14px;font-weight:500;transition:.2s}
 .chips button:hover{border-color:rgba(229,184,75,.5)}
@@ -109,7 +109,12 @@ h2{font-size:clamp(26px,3.2vw,38px)}
 .chips.sub{margin-bottom:22px}.chips.sub button{font-size:13px;padding:6px 14px}
 .grid{columns:3 260px;column-gap:14px}
 .grid figure{break-inside:avoid;margin:0 0 14px;border-radius:14px;overflow:hidden;background:var(--sf);cursor:zoom-in}
-.grid img{width:100%;display:block;transition:transform .4s}.grid figure:hover img{transform:scale(1.04)}
+.grid img{width:100%;display:block;transition:transform .45s cubic-bezier(.2,.7,.3,1),filter .45s}
+@media(hover:hover) and (pointer:fine){.grid figure:hover img{transform:scale(1.06);filter:brightness(1.04)}.grid figure:hover{box-shadow:0 16px 36px rgba(0,0,0,.34)}}
+@media(prefers-reduced-motion:reduce){.grid img,.car img{transition:none}.grid figure:hover img,.car figure:hover img{transform:none;filter:none}}
+/* Image protection: no drag, no long-press save, no text selection on portfolio photos */
+.grid img,.car img,#lb img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.grid figure,.car figure{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .grid figure{position:relative}
 .grid figcaption{position:absolute;inset-inline:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:12px;letter-spacing:.06em;opacity:0;transition:opacity .25s;pointer-events:none}
 .grid figure:hover figcaption,.grid figure:focus-visible figcaption{opacity:1}
@@ -145,8 +150,10 @@ footer{border-top:1px solid var(--ln);padding:48px 0 24px}
 .wa svg{width:20px;height:20px;fill:#06280f}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.93);display:none;place-items:center;padding:20px;cursor:zoom-out}
 .lb.on{display:grid}
-.lbx{max-width:min(920px,100%);display:flex;flex-direction:column;gap:14px;align-items:center;cursor:default}
-.lbx img{max-width:100%;max-height:76vh;border-radius:12px;display:block}
+.lbx{max-width:min(1200px,100%);display:flex;flex-direction:column;gap:14px;align-items:center;cursor:default}
+.lbx img{max-width:100%;max-height:84vh;border-radius:12px;display:block;animation:lbin .26s cubic-bezier(.2,.7,.3,1) both}
+@keyframes lbin{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+body.lbopen{overflow:hidden}
 .lbc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap}
 .lbc span{color:var(--mu);font-size:14px}
 .lbclose{position:absolute;top:16px;inset-inline-end:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.08);font-size:18px}
@@ -400,12 +407,21 @@ let lang = CONFIG.lang, main = "all", sub = "all", shown = 24, lastKey = "";
 const $ = s => document.querySelector(s);
 const nm = k => lang === "ar" && T.ar.cats[k] ? T.ar.cats[k] : k;
 const src = (f, n) => "assets/portfolio/" + f + "/" + encodeURIComponent(n);
-const closeLb = () => $("#lb").classList.remove("on");
+let lbOpener = null;
+const closeLb = () => {
+  $("#lb").classList.remove("on"); document.body.classList.remove("lbopen");
+  if (lbOpener && lbOpener.isConnected) lbOpener.focus({preventScroll: true});
+  lbOpener = null;
+};
 const openLb = (u, cat) => {
   const c = cat ? nm(cat) : "";
-  $("#lb img").src = u; $("#lbcat").textContent = c;
+  const im = $("#lb img");
+  im.draggable = false;
+  im.src = u; $("#lbcat").textContent = c;
   $("#lbreq").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(T[lang].reqMsg.replace("{cat}", c || T[lang].selKick));
-  $("#lb").classList.add("on");
+  lbOpener = document.activeElement;
+  $("#lb").classList.add("on"); document.body.classList.add("lbopen");
+  $("#lbclose").focus({preventScroll: true});
 };
 
 const leaves = k => k.subs || [k];
@@ -462,7 +478,7 @@ function render(){
   if (key !== lastKey){ shown = 24; lastKey = key; }
   list.slice(0, shown).forEach(it => {
     const f = document.createElement("figure"), im = new Image();
-    im.src = it.src; im.alt = it.alt; im.loading = "lazy"; im.decoding = "async";
+    im.src = it.src; im.alt = it.alt; im.loading = "lazy"; im.decoding = "async"; im.draggable = false;
     im.onerror = () => f.remove();
     f.onclick = () => openLb(it.src, it.cat); f.tabIndex = 0; f.setAttribute("role", "button"); f.onkeydown = e => { if (e.key === "Enter") openLb(it.src, it.cat); };
     f.append(im);
@@ -547,6 +563,15 @@ $("#bk").onsubmit = e => {
   window.location.href = inquiryUrl;
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+// Image protection: deterrents only (right-click, drag, long-press save, text selection on photos).
+// Nothing here is real security; the files stay public on GitHub Pages.
+(() => {
+  const photo = t => t && t.tagName === "IMG" && t.closest(".grid figure, .car figure, #lb");
+  const stop = e => { if (photo(e.target)) e.preventDefault(); };
+  document.addEventListener("contextmenu", stop, true);
+  document.addEventListener("dragstart", stop, true);
+  document.addEventListener("selectstart", stop, true);
+})();
 const glimpseCarousel = $("#car");
 if (glimpseCarousel) {
   const leftArrow = $("#sl"), rightArrow = $("#sr");
