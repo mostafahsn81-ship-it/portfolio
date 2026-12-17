@@ -254,6 +254,21 @@ html[dir="rtl"] .mq-set,html[dir="rtl"] .mq-chip{direction:rtl}
 @media(hover:hover) and (pointer:fine){.mq:hover .mq-track{animation-play-state:paused}}
 @media(max-width:560px){.mq-track{padding:14px 0}.mq-chip{font-size:16px;padding:10px 18px;gap:9px}.mq-chip svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.mq-track,html[dir="rtl"] .mq-track{animation:none;width:100%;padding:12px 22px}.mq-dup{display:none}.mq-set{width:100%;flex-wrap:wrap;justify-content:center;row-gap:10px;padding-inline-end:0}}
+
+/* Phones only: a compact header, so all six nav items sit in one row and the bar stops taking a fifth of the screen. Desktop and tablet keep the current header exactly. */
+@media(max-width:600px){
+  header{padding:6px 0}
+  header .wrap{padding:0 12px}
+  .bar{gap:6px}
+  .logo{padding:4px 9px;border-radius:11px}
+  .logo img{height:26px}
+  .right{gap:5px}
+  .theme-toggle{padding:5px 8px;min-width:34px;font-size:12px}
+  .lang{padding:5px 9px;font-size:12px}
+  .right .btn{padding:7px 10px;font-size:12px}
+  nav{order:3;width:100%;overflow:visible;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px}
+  nav a{padding:6px 2px;font-size:12px;text-align:center;white-space:nowrap}
+}
 </style>
 <link rel="canonical" href="https://mostafahsn81-ship-it.github.io/portfolio/">
 <script type="application/ld+json">
