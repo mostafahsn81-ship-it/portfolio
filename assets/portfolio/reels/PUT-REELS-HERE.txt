@@ -1,0 +1,5 @@
+Put the reels here, named 1.mp4, 2.mp4, 3.mp4 ...
+
+The cover of each reel is taken automatically from a still image with the same number: 1.mp4 needs 1.jpg, 2.mp4 needs 2.jpg, and so on.
+
+Delete this file once the real reels are in.
