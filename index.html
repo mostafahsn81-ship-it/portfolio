@@ -547,6 +547,11 @@ function buildReels(){
     if (x.p) v.poster = "assets/portfolio/reels/" + encodeURIComponent(x.p);
     v.src = "assets/portfolio/reels/" + encodeURIComponent(x.v);
     v.onerror = () => { v.remove(); reelVis(); };
+    // Cover from a still with the same number (1.mp4 -> 1.jpg). Set only after the video itself
+    // has loaded, so an empty or half-filled reels folder never asks for a missing cover.
+    v.addEventListener("loadedmetadata", () => {
+      if (!x.p) v.poster = "assets/portfolio/reels/" + encodeURIComponent(x.v.replace(/\.[^.\/]+$/, ".jpg"));
+    });
     $("#reels").append(v);
   });
 }
