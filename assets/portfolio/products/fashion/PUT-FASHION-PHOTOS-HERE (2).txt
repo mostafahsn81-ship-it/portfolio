@@ -1,0 +1,3 @@
+Put the photos for this folder here, named 1.jpg, 2.jpg, 3.jpg ...
+
+Delete this file once the real photos are in.
