@@ -473,10 +473,9 @@ function items(){
   if (main === "all"){
     CATS.forEach(k => {
       // "All" is a top-level filter: show two images per category.
-      // For Products, choose two images total across its subcategories.
+      // For Products, choose two images from each subcategory.
       if (k.subs){
-        const productPics = k.subs.flatMap(x => pics(x));
-        out.push(...productPics.slice(0, 2));
+        k.subs.forEach(x => out.push(...pics(x).slice(0, 2)));
       } else {
         out.push(...pics(k).slice(0, 2));
       }
@@ -607,8 +606,11 @@ $("#bk").onsubmit = e => {
   if (nt) lines.push(t.lblNotes + ": " + nt);
   $("#bkStatus").textContent = "";
   const inquiryUrl = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
-  // Navigate directly so the inquiry still opens when the browser blocks pop-up windows.
-  window.location.href = inquiryUrl;
+  // Open the inquiry in a new tab so the portfolio stays open behind it.
+  // A clicked anchor is not treated as a pop-up, so this still works where window.open is blocked.
+  const a = document.createElement("a");
+  a.href = inquiryUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+  document.body.appendChild(a); a.click(); a.remove();
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
 // Image protection: deterrents only (right-click, drag, long-press save, text selection on photos).
