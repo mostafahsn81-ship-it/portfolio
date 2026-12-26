@@ -269,6 +269,53 @@ html[dir="rtl"] .mq-set,html[dir="rtl"] .mq-chip{direction:rtl}
   nav{order:3;width:100%;overflow:visible;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px}
   nav a{padding:6px 2px;font-size:12px;text-align:center;white-space:nowrap}
 }
+/* ---------- Work sections ---------- */
+.wsub{color:var(--mu);font-size:15px;margin-top:8px;max-width:520px}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.sec{position:relative;display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:var(--sf);cursor:pointer;text-align:start;padding:0;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s;font:inherit;color:inherit}
+.sec img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .45s}
+.sec .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06) 34%,rgba(0,0,0,.74))}
+.sec .st{position:absolute;inset-inline:16px;bottom:14px;color:#fff;display:flex;flex-direction:column;gap:3px;z-index:1}
+.sec .st b{font-size:18px;font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.2}
+.sec .st small{font-size:12px;opacity:.82;letter-spacing:.03em}
+.sec .si svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sec .si{position:absolute;top:12px;inset-inline-start:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.44);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:16px;z-index:1}
+.sec .sc{position:absolute;top:12px;inset-inline-end:12px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.46);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:1}
+.sec.ph{background:radial-gradient(circle at 28% 18%,rgba(229,184,75,.26),transparent 62%),linear-gradient(160deg,#1b1b20,#0e0e11)}
+html[data-theme="light"] .sec.ph{background:radial-gradient(circle at 28% 18%,rgba(35,104,180,.16),transparent 62%),linear-gradient(160deg,#eef2f6,#e0e6ee)}
+.sec.all{grid-column:1/-1;aspect-ratio:auto;min-height:200px}
+.sec.all .st b{font-size:22px}
+@media(hover:hover) and (pointer:fine){.sec:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.42);border-color:rgba(229,184,75,.42)}.sec:hover img{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.sec,.sec img{transition:none}.sec:hover{transform:none}.sec:hover img{transform:none}}
+@media(max-width:600px){.secs{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}.sec .st b{font-size:15px}.sec .st small{font-size:11px}.sec .si{width:28px;height:28px;font-size:14px;top:9px;inset-inline-start:9px}.sec .sc{font-size:11px;top:9px;inset-inline-end:9px;padding:4px 9px}.sec .st{inset-inline:11px;bottom:10px}.sec.all{min-height:150px}.sec.all .st b{font-size:18px}}
+/* ---------- one section, full page ---------- */
+.world{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.7,.3,1),visibility .42s}
+.world.on{transform:none;visibility:visible}
+body.wopen{overflow:hidden}
+.wbar{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--ln);background:rgba(9,9,11,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-theme="light"] .wbar{background:rgba(255,255,255,.88)}
+.wbar h3{font-size:19px;font-family:'Playfair Display',Georgia,serif;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wcount{color:var(--mu);font-size:13px;white-space:nowrap}
+.wbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;border:1px solid var(--ln);background:transparent;font-size:13px;font-weight:600;white-space:nowrap}
+.wbtn:hover{border-color:var(--ac);color:var(--ac)}
+.wclose{padding:8px 12px;font-size:15px}
+html[dir="rtl"] #wBack span[aria-hidden]{display:inline-block;transform:scaleX(-1)}
+.wbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px 0 70px;-webkit-overflow-scrolling:touch}
+.wgrid{columns:3 250px;column-gap:14px}
+.wgrid figure{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:14px;overflow:hidden;background:var(--sf);cursor:zoom-in}
+.wgrid figure.ph{min-height:180px;background:linear-gradient(160deg,#1b1b20,#0e0e11)}
+.wgrid img{width:100%;display:block;transition:transform .45s cubic-bezier(.2,.7,.3,1),filter .45s}
+@media(hover:hover) and (pointer:fine){.wgrid figure:hover img{transform:scale(1.05);filter:brightness(1.04)}.wgrid figure:hover{box-shadow:0 16px 36px rgba(0,0,0,.34)}}
+.wgrid figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:12px;letter-spacing:.05em;opacity:0;transition:opacity .25s;pointer-events:none}
+.wgrid figure:hover figcaption,.wgrid figure:focus-visible figcaption{opacity:1}
+@media(hover:none){.wgrid figcaption{opacity:1}}
+.wgrid .vbadge{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;pointer-events:none}
+.wempty{text-align:center;color:var(--mu);padding:70px 12px;font-size:15px;line-height:1.8}
+@media(max-width:600px){.wbar{padding:11px 14px;gap:8px}.wbar h3{font-size:16px}.wbtn{padding:7px 11px;font-size:12px}.wbody{padding:14px 0 80px}.wgrid{columns:2 150px;column-gap:10px}.wgrid figure{margin-bottom:10px}}
+#lbvid{max-width:100%;max-height:84vh;border-radius:12px;display:block;background:#000;animation:lbin .26s cubic-bezier(.2,.7,.3,1) both}
+#lbvid[hidden]{display:none}
+#lb img[hidden]{display:none}
+
 </style>
 <link rel="canonical" href="https://mostafahsn81-ship-it.github.io/portfolio/">
 <script type="application/ld+json">
@@ -331,12 +378,8 @@ html[dir="rtl"] .mq-set,html[dir="rtl"] .mq-chip{direction:rtl}
 </div>
 
 <section id="work"><div class="wrap">
-<div class="hd"><div><p class="kick" data-i="workKick">Portfolio</p><h2 data-i="workTitle">Browse by category</h2></div></div>
-<div class="chips" id="chips"></div>
-<div class="chips sub" id="subchips" hidden></div>
-<div class="grid" id="grid"></div>
-<div id="moreWrap" style="text-align:center;margin-top:26px"></div>
-<div id="reelsBox"><h3 class="sech" data-i="reels">Reels</h3><div class="reels" id="reels"></div></div>
+<div class="hd"><div><p class="kick" data-i="workKick">Portfolio</p><h2 data-i="workTitle">Browse by category</h2><p class="wsub" data-i="workSub">Pick a section to open its gallery.</p></div></div>
+<div class="secs" id="secs"></div>
 </div></section>
 
 <section id="gear" hidden>
@@ -397,9 +440,12 @@ html[dir="rtl"] .mq-set,html[dir="rtl"] .mq-chip{direction:rtl}
 </div><div class="wrap copy">&copy; <span id="yr"></span> Mostafa Hassan</div></footer>
 
 <a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg><span data-i="wa">WhatsApp</span></a>
-<div class="lb" id="lb"><button class="lbclose" id="lbclose" aria-label="Close">&#10005;</button><div class="lbx" id="lbx"><button class="lbnav prev" id="lbprev" type="button" aria-label="Previous photo">&#10094;</button><img alt=""><button class="lbnav next" id="lbnext" type="button" aria-label="Next photo">&#10095;</button><div class="lbc"><span id="lbcat"></span><a class="btn sm" id="lbreq" href="#" target="_blank" rel="noopener" data-i="reqSimilar">Request similar work</a></div></div></div>
+<div class="world" id="world" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="wTitle">
+<div class="wbar"><button class="wbtn" id="wBack" type="button"><span aria-hidden="true">←</span><span data-i="back">Back</span></button><h3 id="wTitle"></h3><span class="wcount" id="wCount"></span><button class="wbtn wclose" id="wClose" type="button" aria-label="Close">✕</button></div>
+<div class="wbody" id="wBody"><div class="wrap"><div class="grid wgrid" id="wgrid"></div><div class="wempty" id="wEmpty" hidden></div></div></div>
+</div>
+<div class="lb" id="lb"><button class="lbclose" id="lbclose" aria-label="Close">&#10005;</button><div class="lbx" id="lbx"><button class="lbnav prev" id="lbprev" type="button" aria-label="Previous photo">&#10094;</button><img alt=""><video id="lbvid" controls playsinline preload="none" hidden></video><button class="lbnav next" id="lbnext" type="button" aria-label="Next photo">&#10095;</button><div class="lbc"><span id="lbcat"></span><a class="btn sm" id="lbreq" href="#" target="_blank" rel="noopener" data-i="reqSimilar">Request similar work</a></div></div></div>
 
-<script src="assets/photos.js"></script>
 <script>
 const CONFIG = {
   lang: "en",
@@ -416,41 +462,14 @@ const CONFIG = {
   ]
 };
 
-const nums = (ext) => Array.from({length: 20}, (_, i) => (i + 1) + "." + ext);
-
-// Files are expected as 1.jpg ... 20.jpg inside each folder (assets/portfolio/<folder>/).
-// Running update-photos.bat replaces this list with the real file names.
-window.PHOTOS = window.PHOTOS || (() => {
-  const o = {};
-  ["weddings","birthdays","events","products/electrical","products/home","products/toys","products/cosmetics","products/fashion","products/sport","medical","academic","ai-work"].forEach(f => { o[f] = nums("jpg"); });
-  o._reels = Array.from({length: 20}, (_, i) => ({ v: (i + 1) + ".mp4" }));
-  return o;
-})();
-
-const CATS = [
-  {id:"weddings", key:"Weddings", folder:"weddings"},
-  {id:"birthdays", key:"Birthdays", folder:"birthdays"},
-  {id:"events", key:"Events", folder:"events"},
-  {id:"products", key:"Products", subs:[
-    {id:"electrical", key:"Electrical & Appliances", folder:"products/electrical"},
-    {id:"home", key:"Home & Household", folder:"products/home"},
-    {id:"toys", key:"Toys", folder:"products/toys"},
-    {id:"cosmetics", key:"Cosmetics", folder:"products/cosmetics"},
-    {id:"fashion", key:"Fashion", folder:"products/fashion"},
-    {id:"sport", key:"Sport", folder:"products/sport"}
-  ]},
-  {id:"medical", key:"Medical", folder:"medical"},
-  {id:"academic", key:"Academic", folder:"academic"},
-  {id:"ai", key:"AI Work", folder:"ai-work"}
-];
-
+/* Sections are folders under assets/portfolio/. Nothing here needs editing when new work is added. */
 const T = {
 en:{nHome:"Home",nWork:"Work",nServices:"Services",nAbout:"About",nContact:"Contact",book:"Book a shoot",wa:"WhatsApp",nGear:"Gear",gearKick:"Production Kit",gearTitle:"Gear",gearSub:"Reliable cinema and social production gear built for smooth motion, crisp detail, and refined color.",ctKick:"Contact",cbTag:"Photography · Reels",cWa:"WhatsApp",cCall:"Call",cIg:"Instagram",cLoc:"Location",cMail:"Email",fName:"Name",fPhone:"Phone / WhatsApp",fService:"Type of shoot",fDate:"Preferred date",fNotes:"Project details",fSend:"Send inquiry on WhatsApp",formErr:"Please enter your name and phone number.",reqSimilar:"Request similar work",reqMsg:"Hello Mostafa, I liked this work ({cat}) and I’d like something similar.",city:"Giza · Cairo, Egypt",bkMsg:"Hello Mostafa, I’d like to book a shoot.",lblName:"Name",lblPhone:"Phone",lblService:"Shoot type",lblDate:"Date",lblNotes:"Details",
 badge:"Now booking · Giza and Cairo",eyebrow:"Mostafa Hassan · Photographer &amp; Reels Creator",
 h1:"Photos and reels that make your <mark>brand</mark> stand out",
 lead:"Product photography for online stores, plus weddings, events and vertical reels, edited and ready to post.",
 viewWork:"View my work",
-selKick:"Selected work",selTitle:"A glimpse of my work",workKick:"Portfolio",workTitle:"Browse by category",all:"All",more:"Show more",reels:"Reels",
+selKick:"Selected work",selTitle:"A glimpse of my work",workKick:"Portfolio",workTitle:"Browse by category",all:"All",more:"Show more",reels:"Reels",workSub:"Pick a section to open its gallery.",secSub:"Open the gallery",reelsSub:"Vertical videos",works:"works",work:"work",soon:"Soon",secAll:"All work",secAllSub:"Every photo and reel in one place",back:"Back",watch:"Play",emptySec:"Nothing here yet. New work shows up on its own once it is uploaded.",
 
 cards:[["Wedding photography","Full-day coverage and carefully retouched galleries."],["Event photography","Corporate events and large-scale occasions."],["Product photography","Clean, sales-ready images for e-commerce and catalogs."],["Doctor portraits","Professional portraits for doctors and specialists."],["Medical documentation","Careful documentation of procedures."],["Reels production","Shooting and editing vertical videos, ready to post."]],
 pills:["Birthdays","Academic ceremonies","Photo retouching","AI visuals"],
@@ -466,7 +485,7 @@ badge:"متاح للحجز · الجيزة والقاهرة",eyebrow:"مصطفى
 h1:"صور وريلز بتخلي <mark>براندك</mark> يبان مختلف",
 lead:"تصوير منتجات للمتاجر الإلكترونية، وتغطية أفراح وإيفنتات، وريلز عمودية جاهزة للنشر.",
 viewWork:"شوف أعمالي",
-selKick:"أعمال مختارة",selTitle:"لمحة من الشغل",workKick:"المعرض",workTitle:"تصفّح حسب النوع",all:"الكل",more:"عرض المزيد",reels:"ريلز",
+selKick:"أعمال مختارة",selTitle:"لمحة من الشغل",workKick:"المعرض",workTitle:"تصفّح حسب النوع",all:"الكل",more:"عرض المزيد",reels:"ريلز",workSub:"اختار قسم يفتح لك الجاليري بتاعه.",secSub:"افتح الجاليري",reelsSub:"فيديوهات عمودية",works:"أعمال",work:"عمل",soon:"قريبًا",secAll:"كل الأعمال",secAllSub:"كل الصور والريلز في مكان واحد",back:"رجوع",watch:"تشغيل",emptySec:"لسه مفيش شغل هنا. أي شغل جديد هيظهر لوحده أول ما يترفع.",
 
 cards:[["تصوير الأفراح","تغطية كاملة وصور معدّلة باحتراف."],["تصوير الإيفنتات","فعاليات الشركات والمناسبات الكبيرة."],["تصوير المنتجات","صور نظيفة جاهزة للبيع للمتاجر الإلكترونية والكتالوجات."],["بورتريه الأطباء","صور احترافية للأطباء والمتخصصين."],["توثيق طبي","توثيق دقيق للعمليات والإجراءات."],["إنتاج الريلز","تصوير ومونتاج فيديوهات عمودية جاهزة للنشر."]],
 pills:["أعياد ميلاد","مناقشات أكاديمية","تعديل الصور","صور AI"],
@@ -480,129 +499,233 @@ msg:"مرحباً مصطفى، شاهدت أعمالك وأرغب في حجز ج
 cats:{Weddings:"أفراح",Birthdays:"أعياد ميلاد",Events:"إيفنتات",Products:"منتجات","Electrical & Appliances":"كهربائيات","Home & Household":"منزلية",Toys:"ألعاب",Cosmetics:"مستحضرات تجميل",Fashion:"أزياء",Sport:"رياضة",Medical:"طبي",Academic:"أكاديمي","AI Work":"أعمال AI"}}
 };
 
-let lang = CONFIG.lang, main = "all", sub = "all", shown = 24, lastKey = "";
+/* ---------- Work: one folder per section under assets/portfolio/<folder>/ ---------- */
+const REPO = {owner:"mostafahsn81-ship-it", name:"portfolio", branch:"main", root:"assets/portfolio/"};
+const SECTIONS = [
+  {id:"weddings", folder:"weddings", en:"Wedding", ar:"أفراح", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.4" r="4.4"/><circle cx="14.8" cy="14.4" r="4.4"/><path d="M12 4.2l1.9 2.6h-3.8z"/></svg>'},
+  {id:"birthdays", folder:"birthdays", en:"Birthdays", ar:"أعياد ميلاد", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20.5h15v-5.5h-15z"/><path d="M6.6 15V10"/><path d="M12 15V9.6"/><path d="M17.4 15V10"/><path d="M6.6 7.4c.8.9.8 1.6 0 2.2-.8-.6-.8-1.3 0-2.2z"/><path d="M12 6.8c.8.9.8 1.6 0 2.2-.8-.6-.8-1.3 0-2.2z"/><path d="M17.4 7.4c.8.9.8 1.6 0 2.2-.8-.6-.8-1.3 0-2.2z"/></svg>'},
+  {id:"events", folder:"events", en:"Events", ar:"إيفنتات", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.6" y="3" width="4.8" height="9.4" rx="2.4"/><path d="M6.6 11.2a5.4 5.4 0 0 0 10.8 0"/><path d="M12 16.6V20"/><path d="M9 20h6"/></svg>'},
+  {id:"medical", folder:"medical", en:"Medical", ar:"طبي", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.4v5.2a4.4 4.4 0 0 0 8.8 0V3.4"/><path d="M10.8 12.6v3.4a3.6 3.6 0 0 0 7.2 0v-1.6"/><circle cx="18" cy="11.2" r="1.9"/></svg>'},
+  {id:"academic", folder:"academic", en:"Academic", ar:"أكاديمي", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2l8.6 3.8-8.6 3.8-8.6-3.8z"/><path d="M6.6 9.6v4.6c0 1.6 2.4 2.8 5.4 2.8s5.4-1.2 5.4-2.8V9.6"/><path d="M20.6 8v5.4"/></svg>'},
+  {id:"ai", folder:"ai-work", en:"AI work", ar:"أعمال AI", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 3.6l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9L4.6 10.4l4.9-1.9z"/><path d="M18.4 15.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></svg>'},
+  {id:"electrical", folder:"products/electrical", en:"Electrical", ar:"كهربائيات", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.6L4.8 14h6.2l-1.4 7.4L19.2 10h-6.4z"/></svg>'},
+  {id:"home", folder:"products/home", en:"Home", ar:"منزلي", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.6a1 1 0 0 1-1 1h-4.6v-5.8H9.6v5.8H5a1 1 0 0 1-1-1z"/></svg>'},
+  {id:"toys", folder:"products/toys", en:"Toys", ar:"ألعاب", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="8.5" y="13" width="7" height="7" rx="1.6"/></svg>'},
+  {id:"cosmetics", folder:"products/cosmetics", en:"Cosmetics", ar:"مستحضرات تجميل", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6v-7H9z"/><path d="M9.8 14V8.6h4.4V14"/><path d="M10.6 8.6V4.2h2.8v4.4"/></svg>'},
+  {id:"fashion", folder:"products/fashion", en:"Fashion", ar:"أزياء", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.4a2 2 0 1 1 2.2-2"/><path d="M12 6.4v2.2l8.2 6.2H3.8L12 8.6"/></svg>'},
+  {id:"sport", folder:"products/sport", en:"Sport", ar:"رياضة", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M20 9v6"/><path d="M8 12h8"/></svg>'},
+  {id:"reels", folder:"reels", en:"Reels", ar:"ريلز", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3.4"/><path d="M10.4 9.4l4.8 2.6-4.8 2.6z"/></svg>', video:true}
+];
+const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i, VID_RE = /\.(mp4|webm|mov)$/i;
+let WORKS = {}, WORKS_READY = false, worldId = null;
+let lang = CONFIG.lang;
 const $ = s => document.querySelector(s);
-const nm = k => lang === "ar" && T.ar.cats[k] ? T.ar.cats[k] : k;
-const src = (f, n) => "assets/portfolio/" + f + "/" + encodeURIComponent(n);
-let lbOpener = null, lbFigs = [], lbI = 0, swiped = false;
-const closeLb = () => {
-  $("#lb").classList.remove("on"); document.body.classList.remove("lbopen");
-  if (lbOpener && lbOpener.isConnected) lbOpener.focus({preventScroll: true});
-  lbOpener = null;
-};
-const paintLb = () => {
-  const f = lbFigs[lbI]; if (!f) return;
-  const im = $("#lb img"), c = nm(f.dataset.cat || "");
-  im.draggable = false;
-  im.src = f.querySelector("img").src;
-  $("#lbcat").textContent = c;
-  $("#lbreq").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(T[lang].reqMsg.replace("{cat}", c || T[lang].selKick));
-  const multi = lbFigs.length > 1;
-  $("#lbprev").hidden = !multi; $("#lbnext").hidden = !multi;
-};
-const openLb = f => {
-  lbFigs = [...document.querySelectorAll("#grid figure")];
-  lbI = Math.max(0, lbFigs.indexOf(f));
-  lbOpener = document.activeElement;
-  paintLb();
-  $("#lb").classList.add("on"); document.body.classList.add("lbopen");
-  $("#lbclose").focus({preventScroll: true});
-};
-const stepLb = d => {
-  if (lbFigs.length < 2) return;
-  lbI = (lbI + d + lbFigs.length) % lbFigs.length;
-  paintLb();
-};
+const nmSec = s => lang === "ar" ? s.ar : s.en;
+const enc = p => String(p).split("/").map(encodeURIComponent).join("/");
+const secById = id => SECTIONS.find(s => s.id === id);
+const allItems = () => SECTIONS.flatMap(s => (WORKS[s.id] || []).map(it => Object.assign({}, it, {sec: s.id})));
+const secItems = id => id === "all" ? allItems() : (WORKS[id] || []).slice();
+let lbItems = [], lbI = 0, lbOpener = null, swiped = false;
 
-const leaves = k => k.subs || [k];
-const catCount = k => leaves(k).reduce((n, x) => n + (PHOTOS[x.folder] || []).length, 0);
-function chip(label, on, fn, n){
-  const b = document.createElement("button");
-  b.textContent = label; b.className = on ? "on" : ""; b.onclick = fn;
-  if (PHOTOS._gen && n != null){ const c = document.createElement("i"); c.textContent = n; b.append(c); }
-  return b;
+function pretty(base){
+  const n = String(base).replace(/\.[^.]+$/, "").replace(/^\d+\s*[-_. ]\s*/, "").replace(/[-_]+/g, " ").trim();
+  return /^\d*$/.test(n) ? "" : n;
 }
-function filters(){
-  const c = $("#chips"); c.innerHTML = "";
-  c.append(chip(T[lang].all, main === "all", () => { main = "all"; sub = "all"; render(); }));
-  CATS.forEach(k => c.append(chip(nm(k.key), main === k.id, () => { main = k.id; sub = "all"; render(); }, catCount(k))));
-  c.append(chip(T[lang].reels, main === "reels", () => { main = "reels"; sub = "all"; render(); }, (PHOTOS._reels || []).length));
-  const s = $("#subchips"); s.innerHTML = ""; s.hidden = main !== "products";
-  if (!s.hidden){
-    s.append(chip(T[lang].all, sub === "all", () => { sub = "all"; render(); }));
-    CATS.find(k => k.id === "products").subs.forEach(k => s.append(chip(nm(k.key), sub === k.id, () => { sub = k.id; render(); }, (PHOTOS[k.folder] || []).length)));
-  }
-}
-const pics = x => (PHOTOS[x.folder] || []).map((f, i) => ({src: src(x.folder, f), alt: nm(x.key) + " " + (i + 1), cat: x.key}));
-function items(){
-  const out = [];
-  if (main === "all"){
-    CATS.forEach(k => {
-      // "All" is a top-level filter: show two images per category.
-      // For Products, choose two images from each subcategory.
-      if (k.subs){
-        k.subs.forEach(x => out.push(...pics(x).slice(0, 2)));
+
+/* Turn the repo file list into one gallery per section. A photo can be uploaded straight into
+   its section folder; thumbs/ and large/ are optional lighter copies used by the grid and the
+   lightbox, and are ignored when they are missing. */
+function buildWorks(paths){
+  const buckets = {}, thumbs = {}, larges = {};
+  (paths || []).forEach(p => {
+    if (p.indexOf(REPO.root) !== 0) return;
+    const rest = p.slice(REPO.root.length).split("/").filter(Boolean);
+    if (rest.length < 2) return;
+    const base = rest[rest.length - 1];
+    if (!base || base.charAt(0) === "." || /^readme/i.test(base) || /^put-/i.test(base) || /\.(txt|json|md|yml|yaml)$/i.test(base)) return;
+    const dirs = rest.slice(0, -1), last = dirs[dirs.length - 1], key = base.replace(/\.[^.]+$/, "").toLowerCase();
+    if (last === "thumbs" || last === "large"){
+      const folder = dirs.slice(0, -1).join("/");
+      (last === "thumbs" ? thumbs : larges)[folder + "|" + key] = p;
+      return;
+    }
+    const folder = dirs.join("/");
+    if (!SECTIONS.some(s => s.folder === folder)) return;
+    if (!IMG_RE.test(base) && !VID_RE.test(base)) return;
+    (buckets[folder] = buckets[folder] || []).push({folder: folder, base: base, path: p, img: IMG_RE.test(base)});
+  });
+  const out = {};
+  Object.keys(buckets).forEach(folder => {
+    const sec = SECTIONS.find(s => s.folder === folder);
+    const files = buckets[folder].slice().sort((a, b) => a.path.localeCompare(b.path, undefined, {numeric: true, sensitivity: "base"}));
+    const imgs = {}, vids = {};
+    files.forEach(f => { const k = f.base.replace(/\.[^.]+$/, "").toLowerCase(); (f.img ? imgs : vids)[k] = f; });
+    const list = [];
+    files.forEach(f => {
+      const k = f.base.replace(/\.[^.]+$/, "").toLowerCase(), tk = folder + "|" + k;
+      if (!f.img){
+        list.push({kind: "vid", full: f.path, poster: imgs[k] ? imgs[k].path : (thumbs[tk] || null), title: pretty(f.base), sec: sec.id});
       } else {
-        out.push(...pics(k).slice(0, 2));
+        if (vids[k]) return; // this still is the poster of the video beside it
+        list.push({kind: "img", full: f.path, grid: thumbs[tk] || f.path, big: larges[tk] || f.path, title: pretty(f.base), sec: sec.id});
       }
     });
-    return out;
-  }
-  CATS.forEach(k => leaves(k).forEach(x => {
-    if (main === k.id && (!k.subs || sub === "all" || sub === x.id) && !(k.subs && sub === "all")) out.push(...pics(x));
-  }));
-  if (main !== "reels"){
-    const k = CATS.find(c => c.id === main);
-    if (k && k.subs && sub === "all"){
-      const ls = k.subs.map(pics);
-      for (let i = 0; ls.some(l => i < l.length); i++) ls.forEach(l => { if (i < l.length) out.push(l[i]); });
-    }
-  }
+    out[sec.id] = list;
+  });
   return out;
 }
-function render(){
-  filters();
-  const g = $("#grid"); g.innerHTML = "";
-  const list = main === "reels" ? [] : items(), key = main + "/" + sub, mixed = main === "all" || (main === "products" && sub === "all");
-  if (key !== lastKey){ shown = 24; lastKey = key; }
-  const emptyMsg = '<p style="color:var(--mu)">Photos will appear here soon.</p>';
-  list.slice(0, shown).forEach(it => {
-    const f = document.createElement("figure"), im = new Image();
-    im.src = it.src; im.alt = it.alt; im.loading = "lazy"; im.decoding = "async"; im.draggable = false;
-    im.onerror = () => { f.remove(); if (!g.children.length && main !== "reels") g.innerHTML = emptyMsg; };
-    f.dataset.cat = it.cat;
-    f.onclick = () => openLb(f); f.tabIndex = 0; f.setAttribute("role", "button"); f.onkeydown = e => { if (e.key === "Enter") openLb(f); };
-    f.append(im);
-    if (mixed){ const c = document.createElement("figcaption"); c.textContent = nm(it.cat); f.append(c); }
-    g.append(f);
-  });
-  if (main !== "reels" && !g.children.length) g.innerHTML = emptyMsg;
-  const mw = $("#moreWrap"); mw.innerHTML = "";
-  if (list.length > shown){
-    const b = document.createElement("button"); b.className = "btn out";
-    b.textContent = T[lang].more + " (" + (list.length - shown) + ")";
-    b.onclick = () => { shown += 24; render(); };
-    mw.append(b);
-  }
-  reelVis();
-  $("#reelsBox").hidden = !(main === "all" || main === "reels") || !(PHOTOS._reels || []).length;
+function applyWorks(paths){
+  WORKS = buildWorks(paths || []);
+  WORKS_READY = true;
+  render();
 }
-const reelVis = () => [...$("#reels").children].forEach((v, i) => { v.hidden = main === "all" && i >= 2; });
-function buildReels(){
-  (PHOTOS._reels || []).forEach(x => {
-    const v = document.createElement("video");
-    v.controls = true; v.preload = PHOTOS._gen ? "none" : "metadata"; v.playsInline = true;
-    if (x.p) v.poster = "assets/portfolio/reels/" + encodeURIComponent(x.p);
-    v.src = "assets/portfolio/reels/" + encodeURIComponent(x.v);
-    v.onerror = () => { v.remove(); reelVis(); };
-    // Cover from a still with the same number (1.mp4 -> 1.jpg). Set only after the video itself
-    // has loaded, so an empty or half-filled reels folder never asks for a missing cover.
-    v.addEventListener("loadedmetadata", () => {
-      if (!x.p) v.poster = "assets/portfolio/reels/" + encodeURIComponent(x.v.replace(/\.[^.\/]+$/, ".jpg"));
+function wcache(){ try{ const o = JSON.parse(localStorage.getItem("mh-works") || "null"); return o && o.paths ? o : null; }catch(e){ return null; } }
+function wstore(paths){ try{ localStorage.setItem("mh-works", JSON.stringify({paths: paths, at: Date.now()})); }catch(e){} }
+function loadWorks(){
+  const cached = wcache();
+  if (cached) applyWorks(cached.paths);
+  if (cached && Date.now() - (cached.at || 0) < 120000) return;
+  fetch("https://api.github.com/repos/" + REPO.owner + "/" + REPO.name + "/git/trees/" + REPO.branch + "?recursive=1", {headers: {Accept: "application/vnd.github+json"}})
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { const paths = (j.tree || []).filter(t => t.type === "blob").map(t => t.path); wstore(paths); applyWorks(paths); })
+    .catch(() => {
+      if (cached) return;
+      fetch("assets/works.json", {cache: "no-store"}).then(r => r.ok ? r.json() : Promise.reject(0))
+        .then(j => applyWorks(j.files || [])).catch(() => applyWorks([]));
     });
-    $("#reels").append(v);
+}
+
+/* ---------- landing: one card per section, All first ---------- */
+function secCard(id, name, sub, count, cover, icon){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "sec" + (id === "all" ? " all" : "") + (WORKS_READY && !count ? " empty" : "");
+  b.dataset.id = id;
+  const badge = !WORKS_READY ? "…" : (count ? count + " " + (count === 1 ? T[lang].work : T[lang].works) : T[lang].soon);
+  b.innerHTML = (cover ? '<img src="' + enc(cover) + '" alt="" loading="lazy" decoding="async">' : "") +
+    '<span class="sh"></span><span class="si" aria-hidden="true">' + icon + "</span>" +
+    '<span class="sc">' + badge + "</span>" +
+    '<span class="st"><b>' + name + "</b><small>" + sub + "</small></span>";
+  b.onclick = () => openWorld(id);
+  return b;
+}
+const ICON_ALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
+function renderSections(){
+  const box = $("#secs");
+  if (!box) return;
+  box.innerHTML = "";
+  const all = allItems(), first = all.find(x => x.kind === "img") || all[0];
+  box.append(secCard("all", T[lang].secAll, T[lang].secAllSub, all.length, first ? (first.grid || first.poster) : null, ICON_ALL));
+  SECTIONS.forEach(s => {
+    const items = WORKS[s.id] || [], f = items.find(x => x.kind === "img") || items[0];
+    box.append(secCard(s.id, nmSec(s), s.video ? T[lang].reelsSub : T[lang].secSub, items.length, f ? (f.grid || f.poster) : null, s.icon));
   });
 }
+
+/* ---------- a section opens as a full page of its own ---------- */
+function openWorld(id, opts){
+  const w = $("#world");
+  if (!w || !(id === "all" || secById(id))) return;
+  worldId = id;
+  renderWorld(id);
+  w.classList.add("on");
+  w.setAttribute("aria-hidden", "false");
+  document.body.classList.add("wopen");
+  $("#wBody").scrollTop = 0;
+  if (!(opts && opts.fromPop)) { try { history.pushState({w: id}, "", "#/s/" + id); } catch(e){} }
+  setTimeout(() => { const b = $("#wBack"); if (b) b.focus({preventScroll: true}); }, 80);
+}
+function closeWorld(fromPop){
+  const w = $("#world");
+  if (!w || !w.classList.contains("on")) return;
+  w.classList.remove("on");
+  w.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("wopen");
+  worldId = null;
+  if (!fromPop) { try { if (history.state && history.state.w) history.back(); else history.replaceState(null, "", location.pathname + location.search); } catch(e){} }
+}
+function renderWorld(id, keepScroll){
+  const s = secById(id);
+  const items = secItems(id);
+  $("#wTitle").textContent = id === "all" ? T[lang].secAll : nmSec(s);
+  $("#wCount").textContent = items.length ? items.length + " " + (items.length === 1 ? T[lang].work : T[lang].works) : T[lang].soon;
+  const body = $("#wBody"), g = $("#wgrid"), em = $("#wEmpty"), y = keepScroll ? body.scrollTop : 0;
+  g.innerHTML = "";
+  em.hidden = items.length > 0;
+  em.textContent = T[lang].emptySec;
+  items.forEach((it, i) => {
+    const fig = document.createElement("figure");
+    fig.tabIndex = 0;
+    fig.setAttribute("role", "button");
+    const thumb = it.kind === "vid" ? it.poster : it.grid;
+    if (thumb){
+      const im = new Image();
+      im.src = enc(thumb); im.alt = it.title || nmSec(secById(it.sec));
+      im.loading = i < 8 ? "eager" : "lazy"; im.decoding = "async"; im.draggable = false;
+      im.onerror = () => { im.remove(); fig.classList.add("ph"); };
+      fig.append(im);
+    } else fig.classList.add("ph");
+    if (it.kind === "vid"){
+      const b = document.createElement("span"); b.className = "vbadge"; b.textContent = "▶ " + T[lang].watch; fig.append(b);
+    }
+    const cap = (id === "all" && it.sec) ? nmSec(secById(it.sec)) : (it.title || "");
+    if (cap){ const c = document.createElement("figcaption"); c.textContent = cap; fig.append(c); }
+    fig.onclick = () => openLb(items, i, fig);
+    fig.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openLb(items, i, fig); } };
+    g.append(fig);
+  });
+  body.scrollTop = y;
+}
+
+/* ---------- slides (lightbox) ---------- */
+function openLb(items, i, opener){
+  lbItems = items || []; lbI = i || 0;
+  lbOpener = opener || document.activeElement;
+  if (!lbItems.length) return;
+  paintLb();
+  $("#lb").classList.add("on");
+  document.body.classList.add("lbopen");
+  $("#lbclose").focus({preventScroll: true});
+}
+function paintLb(){
+  const it = lbItems[lbI];
+  if (!it) return;
+  const im = $("#lb img"), vd = $("#lbvid"), sec = secById(it.sec), c = sec ? nmSec(sec) : "";
+  if (it.kind === "vid"){
+    im.hidden = true;
+    vd.hidden = false;
+    vd.poster = it.poster ? enc(it.poster) : "";
+    vd.src = enc(it.full);
+    vd.play().catch(() => {});
+  } else {
+    vd.pause(); vd.hidden = true; vd.removeAttribute("src");
+    im.hidden = false; im.draggable = false;
+    im.src = enc(it.big || it.full);
+  }
+  $("#lbcat").textContent = c;
+  $("#lbreq").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(T[lang].reqMsg.replace("{cat}", c || T[lang].selKick));
+  const multi = lbItems.length > 1;
+  $("#lbprev").hidden = !multi; $("#lbnext").hidden = !multi;
+}
+function closeLb(){
+  $("#lb").classList.remove("on");
+  document.body.classList.remove("lbopen");
+  const vd = $("#lbvid"); if (vd){ vd.pause(); vd.removeAttribute("src"); vd.hidden = true; }
+  if (lbOpener && lbOpener.isConnected) lbOpener.focus({preventScroll: true});
+  lbOpener = null;
+}
+function stepLb(d){
+  if (lbItems.length < 2) return;
+  lbI = (lbI + d + lbItems.length) % lbItems.length;
+  paintLb();
+}
+function render(){ renderSections(); if (worldId) renderWorld(worldId, true); }
+const buildReels = () => {};
+$("#wBack").onclick = () => closeWorld();
+$("#wClose").onclick = () => closeWorld();
+addEventListener("popstate", e => { if (e.state && e.state.w) openWorld(e.state.w, {fromPop: true}); else closeWorld(true); });
+(function(){ const m = location.hash.match(/#\/s\/([a-z-]+)/); if (m) setTimeout(() => openWorld(m[1], {fromPop: true}), 60); })();
+loadWorks();
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
 const reveal = () => document.querySelectorAll(".hd,.card,.tl>div,.stat,.form,.cinfo,.car figure").forEach(e => { if (!e.classList.contains("rv")){ e.classList.add("rv"); io.observe(e); } });
@@ -696,7 +819,7 @@ $("#bk").onsubmit = e => {
   document.body.appendChild(a); a.click(); a.remove();
 };
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape"){ closeLb(); return; }
+  if (e.key === "Escape"){ if ($("#lb").classList.contains("on")) closeLb(); else closeWorld(); return; }
   if (!$("#lb").classList.contains("on")) return;
   if (e.key === "ArrowRight"){ e.preventDefault(); stepLb(1); }
   if (e.key === "ArrowLeft"){ e.preventDefault(); stepLb(-1); }
