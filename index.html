@@ -155,7 +155,7 @@ footer{border-top:1px solid var(--ln);padding:48px 0 24px}
 .copy{color:var(--mu);font-size:13px;margin-top:34px}
 .wa{position:fixed;bottom:18px;inset-inline-end:18px;z-index:40;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;background:var(--wa);color:#06280f;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.45)}
 .wa svg{width:20px;height:20px;fill:#06280f}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.93);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.93);display:none;place-items:center;padding:20px;cursor:zoom-out}
 .lb.on{display:grid}
 .lbx{position:relative;max-width:min(1200px,100%);display:flex;flex-direction:column;gap:14px;align-items:center;cursor:default}
 .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:rgba(0,0,0,.45);color:#fff;font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:2;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -623,6 +623,12 @@ function renderSections(){
 }
 
 /* ---------- a section opens as a full page of its own ---------- */
+function setInert(on){
+  Array.prototype.forEach.call(document.body.children, el => {
+    if (el.id === "world" || el.id === "lb" || el.tagName === "SCRIPT") return;
+    if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+  });
+}
 function openWorld(id, opts){
   const w = $("#world");
   if (!w || !(id === "all" || secById(id))) return;
@@ -631,6 +637,7 @@ function openWorld(id, opts){
   w.classList.add("on");
   w.setAttribute("aria-hidden", "false");
   document.body.classList.add("wopen");
+  setInert(true);
   $("#wBody").scrollTop = 0;
   if (!(opts && opts.fromPop)) { try { history.pushState({w: id}, "", "#/s/" + id); } catch(e){} }
   setTimeout(() => { const b = $("#wBack"); if (b) b.focus({preventScroll: true}); }, 80);
@@ -641,6 +648,7 @@ function closeWorld(fromPop){
   w.classList.remove("on");
   w.setAttribute("aria-hidden", "true");
   document.body.classList.remove("wopen");
+  setInert(false);
   worldId = null;
   if (!fromPop) { try { if (history.state && history.state.w) history.back(); else history.replaceState(null, "", location.pathname + location.search); } catch(e){} }
 }
