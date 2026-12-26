@@ -310,6 +310,9 @@ html[dir="rtl"] #wBack span[aria-hidden]{display:inline-block;transform:scaleX(-
 .wgrid figure:hover figcaption,.wgrid figure:focus-visible figcaption{opacity:1}
 @media(hover:none){.wgrid figcaption{opacity:1}}
 .wgrid .vbadge{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;pointer-events:none}
+.wnote{color:var(--mu);font-size:13px;margin:0 0 16px}
+.wsecs{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));grid-auto-rows:minmax(150px,1fr)}
+.wsecs .sec{aspect-ratio:auto;height:100%}
 .wempty{text-align:center;color:var(--mu);padding:70px 12px;font-size:15px;line-height:1.8}
 @media(max-width:600px){.wbar{padding:11px 14px;gap:8px}.wbar h3{font-size:16px}.wbtn{padding:7px 11px;font-size:12px}.wbody{padding:14px 0 80px}.wgrid{columns:2 150px;column-gap:10px}.wgrid figure{margin-bottom:10px}}
 #lbvid{max-width:100%;max-height:84vh;border-radius:12px;display:block;background:#000;animation:lbin .26s cubic-bezier(.2,.7,.3,1) both}
@@ -442,7 +445,7 @@ html[dir="rtl"] #wBack span[aria-hidden]{display:inline-block;transform:scaleX(-
 <a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg><span data-i="wa">WhatsApp</span></a>
 <div class="world" id="world" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="wTitle">
 <div class="wbar"><button class="wbtn" id="wBack" type="button"><span aria-hidden="true">←</span><span data-i="back">Back</span></button><h3 id="wTitle"></h3><span class="wcount" id="wCount"></span><button class="wbtn wclose" id="wClose" type="button" aria-label="Close">✕</button></div>
-<div class="wbody" id="wBody"><div class="wrap"><div class="grid wgrid" id="wgrid"></div><div class="wempty" id="wEmpty" hidden></div></div></div>
+<div class="wbody" id="wBody"><div class="wrap"><p class="wnote" id="wNote" hidden></p><div class="grid wgrid" id="wgrid"></div><div class="wempty" id="wEmpty" hidden></div></div></div>
 </div>
 <div class="lb" id="lb"><button class="lbclose" id="lbclose" aria-label="Close">&#10005;</button><div class="lbx" id="lbx"><button class="lbnav prev" id="lbprev" type="button" aria-label="Previous photo">&#10094;</button><img alt=""><video id="lbvid" controls playsinline preload="none" hidden></video><button class="lbnav next" id="lbnext" type="button" aria-label="Next photo">&#10095;</button><div class="lbc"><span id="lbcat"></span><a class="btn sm" id="lbreq" href="#" target="_blank" rel="noopener" data-i="reqSimilar">Request similar work</a></div></div></div>
 
@@ -469,7 +472,7 @@ badge:"Now booking · Giza and Cairo",eyebrow:"Mostafa Hassan · Photographer &a
 h1:"Photos and reels that make your <mark>brand</mark> stand out",
 lead:"Product photography for online stores, plus weddings, events and vertical reels, edited and ready to post.",
 viewWork:"View my work",
-selKick:"Selected work",selTitle:"A glimpse of my work",workKick:"Portfolio",workTitle:"Browse by category",all:"All",more:"Show more",reels:"Reels",workSub:"Pick a section to open its gallery.",secSub:"Open the gallery",reelsSub:"Vertical videos",works:"works",work:"work",soon:"Soon",secAll:"All work",secAllSub:"Every photo and reel in one place",back:"Back",watch:"Play",emptySec:"Nothing here yet. New work shows up on its own once it is uploaded.",
+selKick:"Selected work",selTitle:"A glimpse of my work",workKick:"Portfolio",workTitle:"Browse by category",all:"All",more:"Show more",reels:"Reels",workSub:"Pick a section to open its gallery.",secSub:"Open the gallery",reelsSub:"Vertical videos",works:"works",work:"work",soon:"Soon",secAll:"All work",secAllSub:"Every photo and reel in one place",back:"Back",watch:"Play",emptySec:"Nothing here yet. New work shows up on its own once it is uploaded.",allProducts:"All products",quickLook:"Quick look",noteAll:"Two from every section, out of {n} works. Open a section to see all its work.",
 
 cards:[["Wedding photography","Full-day coverage and carefully retouched galleries."],["Event photography","Corporate events and large-scale occasions."],["Product photography","Clean, sales-ready images for e-commerce and catalogs."],["Doctor portraits","Professional portraits for doctors and specialists."],["Medical documentation","Careful documentation of procedures."],["Reels production","Shooting and editing vertical videos, ready to post."]],
 pills:["Birthdays","Academic ceremonies","Photo retouching","AI visuals"],
@@ -485,7 +488,7 @@ badge:"متاح للحجز · الجيزة والقاهرة",eyebrow:"مصطفى
 h1:"صور وريلز بتخلي <mark>براندك</mark> يبان مختلف",
 lead:"تصوير منتجات للمتاجر الإلكترونية، وتغطية أفراح وإيفنتات، وريلز عمودية جاهزة للنشر.",
 viewWork:"شوف أعمالي",
-selKick:"أعمال مختارة",selTitle:"لمحة من الشغل",workKick:"المعرض",workTitle:"تصفّح حسب النوع",all:"الكل",more:"عرض المزيد",reels:"ريلز",workSub:"اختار قسم يفتح لك الجاليري بتاعه.",secSub:"افتح الجاليري",reelsSub:"فيديوهات عمودية",works:"أعمال",work:"عمل",soon:"قريبًا",secAll:"كل الأعمال",secAllSub:"كل الصور والريلز في مكان واحد",back:"رجوع",watch:"تشغيل",emptySec:"لسه مفيش شغل هنا. أي شغل جديد هيظهر لوحده أول ما يترفع.",
+selKick:"أعمال مختارة",selTitle:"لمحة من الشغل",workKick:"المعرض",workTitle:"تصفّح حسب النوع",all:"الكل",more:"عرض المزيد",reels:"ريلز",workSub:"اختار قسم يفتح لك الجاليري بتاعه.",secSub:"افتح الجاليري",reelsSub:"فيديوهات عمودية",works:"أعمال",work:"عمل",soon:"قريبًا",secAll:"كل الأعمال",secAllSub:"كل الصور والريلز في مكان واحد",back:"رجوع",watch:"تشغيل",emptySec:"لسه مفيش شغل هنا. أي شغل جديد هيظهر لوحده أول ما يترفع.",allProducts:"كل المنتجات",quickLook:"لمحة سريعة",noteAll:"صورتان من كل قسم من أصل {n} عمل. افتح القسم تشوف كل شغله.",
 
 cards:[["تصوير الأفراح","تغطية كاملة وصور معدّلة باحتراف."],["تصوير الإيفنتات","فعاليات الشركات والمناسبات الكبيرة."],["تصوير المنتجات","صور نظيفة جاهزة للبيع للمتاجر الإلكترونية والكتالوجات."],["بورتريه الأطباء","صور احترافية للأطباء والمتخصصين."],["توثيق طبي","توثيق دقيق للعمليات والإجراءات."],["إنتاج الريلز","تصوير ومونتاج فيديوهات عمودية جاهزة للنشر."]],
 pills:["أعياد ميلاد","مناقشات أكاديمية","تعديل الصور","صور AI"],
@@ -500,7 +503,7 @@ cats:{Weddings:"أفراح",Birthdays:"أعياد ميلاد",Events:"إيفنت
 };
 
 /* ---------- Work: one folder per section under assets/portfolio/<folder>/ ---------- */
-const BUILD = "2026-12-26-1";
+const BUILD = "2026-12-26-3";
 const REPO = {owner:"mostafahsn81-ship-it", name:"portfolio", branch:"main", root:"assets/portfolio/"};
 const SECTIONS = [
   {id:"weddings", folder:"weddings", en:"Wedding", ar:"أفراح", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.4" r="4.4"/><circle cx="14.8" cy="14.4" r="4.4"/><path d="M12 4.2l1.9 2.6h-3.8z"/></svg>'},
@@ -517,15 +520,30 @@ const SECTIONS = [
   {id:"sport", folder:"products/sport", en:"Sport", ar:"رياضة", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M20 9v6"/><path d="M8 12h8"/></svg>'},
   {id:"reels", folder:"reels", en:"Reels", ar:"ريلز", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3.4"/><path d="M10.4 9.4l4.8 2.6-4.8 2.6z"/></svg>', video:true}
 ];
+const SLUGS = {weddings:"wedding", birthdays:"birthdays", events:"events", medical:"medical", academic:"academic", ai:"ai-work", electrical:"electrical", home:"home", toys:"toys", cosmetics:"cosmetics", fashion:"fashion", sport:"sport", reels:"reels"};
+SECTIONS.forEach(s => {
+  s.slug = SLUGS[s.id] || s.id;
+  if (s.folder && s.folder.indexOf("products/") === 0) s.parent = "product";
+});
+const ICON_PRODUCT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l8.4 4.2-8.4 4.2L3.6 7.4z"/><path d="M3.6 7.4v8.6l8.4 4.2 8.4-4.2V7.4"/><path d="M12 11.6v8.6"/></svg>';
+SECTIONS.push({id:"product", slug:"product", group:true, en:"Product", ar:"منتجات", icon:ICON_PRODUCT});
+const ORDER = ["weddings","birthdays","events","product","medical","academic","ai","reels"];
+const TOPS = () => ORDER.map(id => SECTIONS.find(s => s.id === id)).filter(Boolean);
+const subsOf = id => SECTIONS.filter(s => s.parent === id);
+const leafOrder = () => { const out = []; TOPS().forEach(s => { if (s.group) subsOf(s.id).forEach(x => out.push(x)); else out.push(s); }); return out; };
 const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i, VID_RE = /\.(mp4|webm|mov)$/i;
-let WORKS = {}, WORKS_READY = false, worldId = null;
+let WORKS = {}, WORKS_READY = false, worldPath = null;
 let lang = CONFIG.lang;
 const $ = s => document.querySelector(s);
 const nmSec = s => lang === "ar" ? s.ar : s.en;
 const enc = p => String(p).split("/").map(encodeURIComponent).join("/");
 const secById = id => SECTIONS.find(s => s.id === id);
-const allItems = () => SECTIONS.flatMap(s => (WORKS[s.id] || []).map(it => Object.assign({}, it, {sec: s.id})));
-const secItems = id => id === "all" ? allItems() : (WORKS[id] || []).slice();
+const leafItems = id => (WORKS[id] || []).slice();
+const withSec = (s, list) => list.map(it => Object.assign({}, it, {sec: s.id}));
+const groupItems = id => subsOf(id).reduce((out, s) => out.concat(withSec(s, leafItems(s.id))), []);
+const allItems = () => leafOrder().reduce((out, s) => out.concat(withSec(s, leafItems(s.id))), []);
+const curatedItems = per => leafOrder().reduce((out, s) => out.concat(withSec(s, leafItems(s.id).slice(0, per))), []);
+const findSub = (parentId, slug) => subsOf(parentId).find(s => s.slug === slug);
 let lbItems = [], lbI = 0, lbOpener = null, swiped = false;
 
 function pretty(base){
@@ -601,17 +619,17 @@ function countLabel(n){
   if (lang === "ar") return n + " " + (n >= 3 && n <= 10 ? "أعمال" : "عمل");
   return n + " " + (n === 1 ? T.en.work : T.en.works);
 }
-function secCard(id, name, sub, count, cover, icon){
+function secCard(path, name, sub, count, cover, icon, wide){
   const b = document.createElement("button");
   b.type = "button";
-  b.className = "sec" + (id === "all" ? " all" : "") + (WORKS_READY && !count ? " empty" : "");
-  b.dataset.id = id;
+  b.className = "sec" + (wide ? " all" : "") + (WORKS_READY && !count ? " empty" : "");
+  b.dataset.id = path.join("/");
   const badge = !WORKS_READY ? "…" : (count ? countLabel(count) : T[lang].soon);
   b.innerHTML = (cover ? '<img src="' + enc(cover) + '" alt="" loading="lazy" decoding="async">' : "") +
     '<span class="sh"></span><span class="si" aria-hidden="true">' + icon + "</span>" +
     '<span class="sc">' + badge + "</span>" +
     '<span class="st"><b>' + name + "</b><small>" + sub + "</small></span>";
-  b.onclick = () => openWorld(id);
+  b.onclick = () => openWorld(path);
   return b;
 }
 const ICON_ALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
@@ -620,10 +638,11 @@ function renderSections(){
   if (!box) return;
   box.innerHTML = "";
   const all = allItems(), first = all.find(x => x.kind === "img") || all[0];
-  box.append(secCard("all", T[lang].secAll, T[lang].secAllSub, all.length, first ? (first.grid || first.poster) : null, ICON_ALL));
-  SECTIONS.forEach(s => {
-    const items = WORKS[s.id] || [], f = items.find(x => x.kind === "img") || items[0];
-    box.append(secCard(s.id, nmSec(s), s.video ? T[lang].reelsSub : T[lang].secSub, items.length, f ? (f.grid || f.poster) : null, s.icon));
+  box.append(secCard(["all"], T[lang].secAll, T[lang].secAllSub, all.length, first ? (first.grid || first.poster) : null, ICON_ALL, true));
+  TOPS().forEach(s => {
+    const items = s.group ? groupItems(s.id) : leafItems(s.id);
+    const f = items.find(x => x.kind === "img") || items[0];
+    box.append(secCard([s.slug], nmSec(s), s.video ? T[lang].reelsSub : T[lang].secSub, items.length, f ? (f.grid || f.poster) : null, s.icon));
   });
 }
 
@@ -634,17 +653,29 @@ function setInert(on){
     if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
   });
 }
-function openWorld(id, opts){
+function pathFromSlugs(parts){
+  if (!parts || !parts.length) return null;
+  if (parts[0] === "all") return ["all"];
+  const top = SECTIONS.find(s => s.slug === parts[0] && !s.parent);
+  if (!top) return null;
+  if (top.group){
+    if (parts.length === 1) return ["product"];
+    const sub = parts[1] === "all" ? "all" : (findSub(top.id, parts[1]) ? parts[1] : null);
+    return sub ? ["product", sub] : null;
+  }
+  return parts.length === 1 ? [top.slug] : null;
+}
+function openWorld(path, opts){
   const w = $("#world");
-  if (!w || !(id === "all" || secById(id))) return;
-  worldId = id;
-  renderWorld(id);
+  if (!w || !path || !path.length) return;
+  worldPath = path.slice();
+  renderWorld(worldPath);
   w.classList.add("on");
   w.setAttribute("aria-hidden", "false");
   document.body.classList.add("wopen");
   setInert(true);
   $("#wBody").scrollTop = 0;
-  if (!(opts && opts.fromPop)) { try { history.pushState({w: id}, "", "#/s/" + id); } catch(e){} }
+  if (!(opts && opts.fromPop)) { try { history.pushState({w: worldPath.join("/")}, "", "#/" + worldPath.join("/")); } catch(e){} }
   setTimeout(() => { const b = $("#wBack"); if (b) b.focus({preventScroll: true}); }, 80);
 }
 function closeWorld(fromPop){
@@ -654,16 +685,56 @@ function closeWorld(fromPop){
   w.setAttribute("aria-hidden", "true");
   document.body.classList.remove("wopen");
   setInert(false);
-  worldId = null;
+  worldPath = null;
   if (!fromPop) { try { if (history.state && history.state.w) history.back(); else history.replaceState(null, "", location.pathname + location.search); } catch(e){} }
 }
-function renderWorld(id, keepScroll){
-  const s = secById(id);
-  const items = secItems(id);
-  $("#wTitle").textContent = id === "all" ? T[lang].secAll : nmSec(s);
-  $("#wCount").textContent = items.length ? countLabel(items.length) : T[lang].soon;
-  const body = $("#wBody"), g = $("#wgrid"), em = $("#wEmpty"), y = keepScroll ? body.scrollTop : 0;
+function goBackWorld(){
+  if (worldPath && worldPath.length > 1){ try { history.back(); return; } catch(e){} }
+  closeWorld();
+}
+function renderWorld(path, keepScroll){
+  path = path || [];
+  const id = path[0], top = id === "all" ? null : SECTIONS.find(s => s.slug === id && !s.parent);
+  const body = $("#wBody"), g = $("#wgrid"), em = $("#wEmpty"), note = $("#wNote"), y = keepScroll ? body.scrollTop : 0;
+  let title = "", count = 0, items = [], subCards = null, noteText = "";
+  if (id === "all"){
+    items = curatedItems(2);
+    title = T[lang].secAll;
+    count = 0;
+    noteText = T[lang].noteAll.replace("{n}", allItems().length);
+  } else if (top && top.group && path.length === 1){
+    title = nmSec(top);
+    subCards = subsOf(top.id);
+    count = groupItems(top.id).length;
+  } else if (top && top.group){
+    const slug = path[1];
+    if (slug === "all"){ title = T[lang].allProducts; items = groupItems(top.id); count = items.length; }
+    else {
+      const sub = findSub(top.id, slug);
+      if (!sub) return closeWorld();
+      title = nmSec(sub); items = leafItems(sub.id); count = items.length;
+    }
+  } else if (top){
+    title = nmSec(top); items = leafItems(top.id); count = items.length;
+  } else return;
+  $("#wTitle").textContent = title;
+  $("#wCount").textContent = id === "all" ? T[lang].quickLook : (count ? countLabel(count) : T[lang].soon);
+  note.hidden = !noteText;
+  note.textContent = noteText;
   g.innerHTML = "";
+  if (subCards){
+    g.className = "secs wsecs";
+    em.hidden = true;
+    const allSubs = groupItems(top.id), firstSub = allSubs.find(x => x.kind === "img") || allSubs[0];
+    g.append(secCard(["product", "all"], T[lang].allProducts, T[lang].secSub, allSubs.length, firstSub ? (firstSub.grid || firstSub.poster) : null, ICON_ALL));
+    subCards.forEach(sub => {
+      const list = leafItems(sub.id), f = list.find(x => x.kind === "img") || list[0];
+      g.append(secCard(["product", sub.slug], nmSec(sub), T[lang].secSub, list.length, f ? (f.grid || f.poster) : null, sub.icon));
+    });
+    body.scrollTop = y;
+    return;
+  }
+  g.className = "grid wgrid";
   em.hidden = items.length > 0;
   em.textContent = T[lang].emptySec;
   items.forEach((it, i) => {
@@ -681,7 +752,7 @@ function renderWorld(id, keepScroll){
     if (it.kind === "vid"){
       const b = document.createElement("span"); b.className = "vbadge"; b.textContent = "▶ " + T[lang].watch; fig.append(b);
     }
-    const cap = (id === "all" && it.sec) ? nmSec(secById(it.sec)) : (it.title || "");
+    const cap = (path.length === 1 && it.sec) ? nmSec(secById(it.sec)) : (it.title || "");
     if (cap){ const c = document.createElement("figcaption"); c.textContent = cap; fig.append(c); }
     fig.onclick = () => openLb(items, i, fig);
     fig.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openLb(items, i, fig); } };
@@ -732,12 +803,12 @@ function stepLb(d){
   lbI = (lbI + d + lbItems.length) % lbItems.length;
   paintLb();
 }
-function render(){ renderSections(); if (worldId) renderWorld(worldId, true); }
+function render(){ renderSections(); if (worldPath) renderWorld(worldPath, true); }
 const buildReels = () => {};
-$("#wBack").onclick = () => closeWorld();
+$("#wBack").onclick = () => goBackWorld();
 $("#wClose").onclick = () => closeWorld();
-addEventListener("popstate", e => { if (e.state && e.state.w) openWorld(e.state.w, {fromPop: true}); else closeWorld(true); });
-(function(){ const m = location.hash.match(/#\/s\/([a-z-]+)/); if (m) setTimeout(() => openWorld(m[1], {fromPop: true}), 60); })();
+addEventListener("popstate", e => { const p = e.state && e.state.w ? pathFromSlugs(e.state.w.split("/")) : null; if (p) openWorld(p, {fromPop: true}); else closeWorld(true); });
+(function(){ const m = location.hash.match(/#\/([a-z-]+(?:\/[a-z-]+)?)/); const p = m ? pathFromSlugs(m[1].split("/")) : null; if (p) setTimeout(() => openWorld(p, {fromPop: true}), 60); })();
 loadWorks();
 
 /* A phone holding an older cached copy reloads itself once when a newer build is live. */
