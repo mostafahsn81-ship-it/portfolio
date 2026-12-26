@@ -503,7 +503,7 @@ cats:{Weddings:"أفراح",Birthdays:"أعياد ميلاد",Events:"إيفنت
 };
 
 /* ---------- Work: one folder per section under assets/portfolio/<folder>/ ---------- */
-const BUILD = "2026-12-26-4";
+const BUILD = "2026-12-26-5";
 const REPO = {owner:"mostafahsn81-ship-it", name:"portfolio", branch:"main", root:"assets/portfolio/"};
 const SECTIONS = [
   {id:"weddings", folder:"weddings", en:"Wedding", ar:"أفراح", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.4" r="4.4"/><circle cx="14.8" cy="14.4" r="4.4"/><path d="M12 4.2l1.9 2.6h-3.8z"/></svg>'},
@@ -804,6 +804,12 @@ function render(){ renderSections(); if (worldPath) renderWorld(worldPath, true)
 const buildReels = () => {};
 $("#wBack").onclick = () => goBackWorld();
 $("#wClose").onclick = () => closeWorld();
+addEventListener("hashchange", () => {
+  const m = location.hash.match(/#\/([a-z-]+(?:\/[a-z-]+)?)/);
+  const p = m ? pathFromSlugs(m[1].split("/")) : null;
+  if (p && (!worldPath || worldPath.join("/") !== p.join("/"))) openWorld(p, {fromPop: true});
+  else if (!p && worldPath) closeWorld(true);
+});
 addEventListener("popstate", e => { const p = e.state && e.state.w ? pathFromSlugs(e.state.w.split("/")) : null; if (p) openWorld(p, {fromPop: true}); else closeWorld(true); });
 (function(){ const m = location.hash.match(/#\/([a-z-]+(?:\/[a-z-]+)?)/); const p = m ? pathFromSlugs(m[1].split("/")) : null; if (p) setTimeout(() => openWorld(p, {fromPop: true}), 60); })();
 loadWorks();
