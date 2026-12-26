@@ -596,12 +596,16 @@ function loadWorks(){
 }
 
 /* ---------- landing: one card per section, All first ---------- */
+function countLabel(n){
+  if (lang === "ar") return n + " " + (n >= 3 && n <= 10 ? "أعمال" : "عمل");
+  return n + " " + (n === 1 ? T.en.work : T.en.works);
+}
 function secCard(id, name, sub, count, cover, icon){
   const b = document.createElement("button");
   b.type = "button";
   b.className = "sec" + (id === "all" ? " all" : "") + (WORKS_READY && !count ? " empty" : "");
   b.dataset.id = id;
-  const badge = !WORKS_READY ? "…" : (count ? count + " " + (count === 1 ? T[lang].work : T[lang].works) : T[lang].soon);
+  const badge = !WORKS_READY ? "…" : (count ? countLabel(count) : T[lang].soon);
   b.innerHTML = (cover ? '<img src="' + enc(cover) + '" alt="" loading="lazy" decoding="async">' : "") +
     '<span class="sh"></span><span class="si" aria-hidden="true">' + icon + "</span>" +
     '<span class="sc">' + badge + "</span>" +
@@ -656,7 +660,7 @@ function renderWorld(id, keepScroll){
   const s = secById(id);
   const items = secItems(id);
   $("#wTitle").textContent = id === "all" ? T[lang].secAll : nmSec(s);
-  $("#wCount").textContent = items.length ? items.length + " " + (items.length === 1 ? T[lang].work : T[lang].works) : T[lang].soon;
+  $("#wCount").textContent = items.length ? countLabel(items.length) : T[lang].soon;
   const body = $("#wBody"), g = $("#wgrid"), em = $("#wEmpty"), y = keepScroll ? body.scrollTop : 0;
   g.innerHTML = "";
   em.hidden = items.length > 0;
