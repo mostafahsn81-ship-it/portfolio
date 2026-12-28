@@ -36,8 +36,8 @@
     if (!en) en = ar;
     var e = embedFor(url);
     var it = {
-      kind: "link", sec: "reels", full: url, url: url, ar: ar, en: en,
-      poster: e.poster || null,
+      kind: "vid", link: true, sec: "reels", full: url, url: url, ar: ar, en: en,
+      poster: e.poster || null, grid: e.poster || null,
       embedSrc: external ? null : (e.src || null),
       external: external || !e.src,
       host: e.host
@@ -70,7 +70,7 @@
     try {
       if (typeof WORKS === "undefined" || !WORKS) return false;
       var list = WORKS.reels || (WORKS.reels = []);
-      for (var i = list.length - 1; i >= 0; i--) if (list[i] && list[i].kind === "link") list.splice(i, 1);
+      for (var i = list.length - 1; i >= 0; i--) if (list[i] && list[i].link) list.splice(i, 1);
       for (var j = 0; j < links.length; j++) list.push(links[j]);
       return true;
     } catch (e) { return false; }
@@ -127,7 +127,7 @@
       var open = openLb;
       openLb = function (items, i, opener) {
         var it = items && items[i];
-        if (it && it.kind === "link" && it.external) {
+        if (it && it.link && it.external) {
           try { window.open(it.full, "_blank", "noopener"); } catch (e) {}
           return;
         }
@@ -138,7 +138,7 @@
       var paint = paintLb;
       paintLb = function () {
         var it = (typeof lbItems !== "undefined" && lbItems) ? lbItems[lbI] : null;
-        if (!it || it.kind !== "link") { clearFrame(); return paint(); }
+        if (!it || !it.link) { clearFrame(); return paint(); }
         var fr = frame();
         var im = document.querySelector("#lb img"), vd = document.getElementById("lbvid");
         if (vd) { vd.pause(); vd.hidden = true; vd.removeAttribute("src"); }
@@ -186,7 +186,7 @@
     var figs = document.querySelectorAll("#wgrid figure");
     for (var i = 0; i < figs.length && i < list.length; i++) {
       var it = list[i];
-      if (!it || it.kind !== "link" || !it.title) continue;
+      if (!it || !it.link || !it.title) continue;
       var c = figs[i].querySelector("figcaption");
       if (!c) { c = document.createElement("figcaption"); figs[i].append(c); }
       c.textContent = it.title;
