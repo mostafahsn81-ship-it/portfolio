@@ -169,6 +169,28 @@
       var close = closeLb;
       closeLb = function () { clearFrame(); return close(); };
     } catch (e) {}
+    try {
+      var draw = renderWorld;
+      renderWorld = function (path, keepScroll) {
+        var out = draw(path, keepScroll);
+        try { captions(path); } catch (e) {}
+        return out;
+      };
+    } catch (e) {}
+  }
+
+  /* The name written after a link shows under its card in the Reels section. */
+  function captions(path) {
+    if (!path || path.length !== 1 || path[0] !== "reels") return;
+    var list = (typeof WORKS !== "undefined" && WORKS && WORKS.reels) || [];
+    var figs = document.querySelectorAll("#wgrid figure");
+    for (var i = 0; i < figs.length && i < list.length; i++) {
+      var it = list[i];
+      if (!it || it.kind !== "link" || !it.title) continue;
+      var c = figs[i].querySelector("figcaption");
+      if (!c) { c = document.createElement("figcaption"); figs[i].append(c); }
+      c.textContent = it.title;
+    }
   }
 
   patch();
