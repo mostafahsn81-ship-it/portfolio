@@ -997,4 +997,5 @@ if (gbv) new IntersectionObserver((es, o) => {
 (()=>{const root=document.documentElement,btn=document.getElementById('themeToggle');if(!btn)return;let saved='dark';try{saved=localStorage.getItem('portfolio-theme')||'dark'}catch(e){};const apply=t=>{root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️':'🌙';btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')};apply(saved);btn.addEventListener('click',()=>{const next=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(next);try{localStorage.setItem('portfolio-theme',next)}catch(e){}})})();
 </script>
 </body>
+<script defer src="assets/portfolio/reels/links.js"></script>
 </html>
