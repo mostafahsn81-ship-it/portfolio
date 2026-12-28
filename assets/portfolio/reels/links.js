@@ -102,7 +102,7 @@
       req.parentNode.insertBefore(op, req);
     }
     var st = document.createElement("style");
-    st.textContent = "#lbembed{width:calc(84vh * 9 / 16);max-width:100%;aspect-ratio:9/16;max-height:84vh;border:0;border-radius:12px;display:block;background:#000;animation:lbin .26s cubic-bezier(.2,.7,.3,1) both}" +
+    st.textContent = "#lbembed{height:70vh;width:calc(70vh * 9 / 16);max-width:92vw;aspect-ratio:9/16;border:0;border-radius:12px;display:block;background:#000;animation:lbin .26s cubic-bezier(.2,.7,.3,1) both}" +
       "#lbembed[hidden],#lbopen[hidden]{display:none}";
     document.head.appendChild(st);
     return f;
@@ -143,7 +143,7 @@
         var im = document.querySelector("#lb img"), vd = document.getElementById("lbvid");
         if (vd) { vd.pause(); vd.hidden = true; vd.removeAttribute("src"); }
         if (im) {
-          if (it.poster) { im.hidden = false; im.src = it.poster; im.alt = it.title || ""; }
+          if (it.poster && !it.embedSrc) { im.hidden = false; im.src = it.poster; im.alt = it.title || ""; }
           else { im.hidden = true; im.removeAttribute("src"); }
         }
         if (fr) {
