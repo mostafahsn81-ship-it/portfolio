@@ -1,0 +1,17 @@
+# روابط الريلز — كل لينك في سطر لوحده.
+# يوتيوب / فيسبوك / فيميو / انستجرام كلهم بينفعوا.
+# عايز اسم يظهر تحت الفيديو؟ اكتبه بعد اللينك وبعده علامة |
+# الاسم العربي الأول وبعده الإنجليزي:  اللينك | الاسم بالعربي | الاسم بالإنجليزي
+# لو الفيديو مش هيشتغل جوّه الصفحة (فيسبوك غالبًا)، حط > قبل اللينك وهو هيفتح في تاب جديد.
+# أي سطر بيبدأ بـ # الموقع بيتجاهله، فسيب التعليقات زي ما هي.
+#
+# Reel links — one link per line.
+# YouTube, Facebook, Vimeo and Instagram all work.
+# Want a caption under the video? Write it after the link, separated by |
+# Arabic caption first, English second:  URL | عربي | English
+# If a video will not play inside the page (Facebook usually), put > before the link and it opens in a new tab.
+# Any line starting with # is ignored.
+#
+# أمثلة / Examples:
+# https://www.youtube.com/watch?v=XXXXXXXXXXX | عروض رمضان | Ramadan offers
+# >https://www.facebook.com/reel/XXXXXXXXX | كواليس تصوير | Behind the scenes
