@@ -386,37 +386,53 @@ html[dir="rtl"] #wBack span[aria-hidden]{display:inline-block;transform:scaleX(-
 <div class="gearbg" aria-hidden="true"></div>
 <div class="wrap"><div class="hd"><div class="gtxt"><p class="kick" data-i="gearKick">Production Kit</p><h2 data-i="gearTitle">Gear</h2><p class="gsub" data-i="gearSub">Reliable cinema and social production gear built for smooth motion, crisp detail, and refined color.</p></div><svg class="lens" viewBox="0 0 800 440" role="presentation" aria-hidden="true">
 <defs>
-<linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#343a45"/><stop offset=".42" stop-color="#171a21"/><stop offset="1" stop-color="#090b10"/></linearGradient>
-<linearGradient id="camTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#474e5c"/><stop offset=".5" stop-color="#20242d"/><stop offset="1" stop-color="#101217"/></linearGradient>
+<linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d444f"/><stop offset=".12" stop-color="#2b3039"/><stop offset=".46" stop-color="#181b22"/><stop offset=".86" stop-color="#101217"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
+<linearGradient id="camTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#505764"/><stop offset=".18" stop-color="#303640"/><stop offset=".56" stop-color="#1b1f27"/><stop offset="1" stop-color="#0d1015"/></linearGradient>
+<linearGradient id="camGrip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#080a0e"/><stop offset=".5" stop-color="#161920"/><stop offset="1" stop-color="#0b0d12"/></linearGradient>
 <linearGradient id="camGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9df8a"/><stop offset=".5" stop-color="#e5b84b"/><stop offset="1" stop-color="#b8841d"/></linearGradient>
-<radialGradient id="camGlass" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7e9aaf" stop-opacity=".68"/><stop offset=".34" stop-color="#334657" stop-opacity=".84"/><stop offset=".7" stop-color="#131a24"/><stop offset="1" stop-color="#07090d"/></radialGradient>
-<linearGradient id="camScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18252c"/><stop offset=".5" stop-color="#0c151b"/><stop offset="1" stop-color="#19231f"/></linearGradient>
-<filter id="camGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="camGlass" cx="31%" cy="26%" r="82%"><stop offset="0" stop-color="#a9c4d2" stop-opacity=".82"/><stop offset=".16" stop-color="#607d8c" stop-opacity=".8"/><stop offset=".39" stop-color="#263b49" stop-opacity=".94"/><stop offset=".7" stop-color="#111820"/><stop offset=".9" stop-color="#070a0f"/><stop offset="1" stop-color="#272b31"/></radialGradient>
+<linearGradient id="camScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17252d"/><stop offset=".5" stop-color="#0b141a"/><stop offset="1" stop-color="#17221f"/></linearGradient>
+<filter id="camGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="groundShadow" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
 <clipPath id="screenClip"><rect x="492" y="192" width="111" height="69" rx="7"/></clipPath>
 </defs>
-<ellipse cx="419" cy="372" rx="315" ry="18" fill="#000" opacity=".52"/>
+<ellipse cx="419" cy="374" rx="278" ry="12" fill="#000" opacity=".18" filter="url(#groundShadow)"/>
+<ellipse cx="419" cy="367" rx="146" ry="4" fill="#000" opacity=".14"/>
 <g class="camera-float" stroke-linecap="round" stroke-linejoin="round">
-<!-- top handle and shoulder -->
-<path d="M369 143v-21c0-14 11-25 25-25h126c14 0 25 11 25 25v21" fill="none" stroke="#424956" stroke-width="16"/>
-<path d="M389 122h137" stroke="url(#camGold)" stroke-width="3" opacity=".78"/>
-<rect x="377" y="111" width="160" height="29" rx="8" fill="url(#camTop)" stroke="#555d6c" stroke-width="2"/>
-<rect x="398" y="103" width="23" height="10" rx="4" fill="#242933" stroke="#626b79"/>
-<rect x="494" y="103" width="23" height="10" rx="4" fill="#242933" stroke="#626b79"/>
+<!-- compact viewfinder, eyecup and hot shoe -->
+<path d="M411 145v-20q0-11 11-11h93q11 0 11 11v20" fill="url(#camTop)" stroke="#616a77" stroke-width="2"/>
+<path d="M425 118v-8q0-6 6-6h72q6 0 6 6v8" fill="#101319" stroke="#77808c" stroke-width="2"/>
+<rect x="439" y="103" width="45" height="10" rx="3" fill="#090b10" stroke="#555e6c"/>
+<path d="M449 100h24l-4-8h-16z" fill="#242a34" stroke="#69717e" stroke-width="1.5"/>
+<path d="M377 143h160" stroke="#05070a" stroke-width="3" opacity=".8"/>
+<rect x="377" y="133" width="160" height="10" rx="4" fill="url(#camTop)" stroke="#505865" stroke-width="1.5"/>
 <!-- camera body -->
-<path d="M315 163q0-20 20-20h337q22 0 22 22v155q0 22-22 22H337q-22 0-22-22z" fill="url(#camBody)" stroke="#6f7784" stroke-width="2.3"/>
-<path d="M333 166h332" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<path d="M643 168h29v148h-29" fill="#101319" stroke="#3d444f" stroke-width="2"/>
+<path d="M315 163q0-20 20-20h337q22 0 22 22v155q0 22-22 22H337q-22 0-22-22z" fill="url(#camBody)" stroke="#717985" stroke-width="2.3"/>
+<path d="M333 166h324" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+<path d="M321 176q5-11 16-11h10v143h-18q-8 0-8-10z" fill="#0b0d12" stroke="#353b45" stroke-width="1.5"/>
+<!-- shaped hand grip and its molded texture -->
+<path d="M640 164q31 4 36 25v102q-2 23-25 39l-20-8V174z" fill="url(#camGrip)" stroke="#414852" stroke-width="1.8"/>
+<path d="M650 183q14 3 16 15v84q-1 17-14 27" fill="none" stroke="#89909a" stroke-opacity=".18" stroke-width="2"/>
+<path d="M653 199l13 4m-13 8 13 4m-13 8 13 4m-13 8 13 4m-13 8 13 4m-13 8 13 4m-13 8 13 4m-13 8 13 4" stroke="#77808a" stroke-opacity=".26" stroke-width="1.3"/>
+<path d="M633 168h8v140h-8" fill="#11141a" stroke="#454c57" stroke-width="1.5"/>
 <rect x="329" y="177" width="14" height="123" rx="5" fill="#090b10" stroke="#434a55"/>
 <!-- lens mount and barrel -->
 <path d="M307 190h-31l-17 12v70l17 12h31z" fill="#171a21" stroke="#d1a43a" stroke-opacity=".85" stroke-width="2"/>
-<path d="M286 183h-88q-23 0-31 22v64q8 22 31 22h88" fill="url(#camTop)" stroke="#59616d" stroke-width="2"/>
-<path d="M186 194v86m15-91v97m15-98v99" stroke="#07090d" stroke-width="5" opacity=".86"/>
+<path d="M286 183h-88q-23 0-31 22v64q8 22 31 22h88" fill="url(#camTop)" stroke="#626a77" stroke-width="2"/>
+<!-- ribbed focus barrel with fine index marks -->
+<path d="M199 190v94m9-96v98m9-97v96m9-94v91" stroke="#080a0f" stroke-width="4" opacity=".88"/>
 <path d="M176 205v64" stroke="url(#camGold)" stroke-width="2.5" opacity=".75"/>
-<!-- front glass and fine focus rings -->
-<ellipse cx="165" cy="237" rx="24" ry="52" fill="#080a0e" stroke="#777f8c" stroke-width="2"/>
-<ellipse cx="156" cy="237" rx="18" ry="44" fill="url(#camGlass)" stroke="#c49a38" stroke-width="2.5"/>
-<ellipse cx="152" cy="237" rx="9" ry="26" fill="#09131b" stroke="#6d8390" stroke-opacity=".62" stroke-width="1.3"/>
-<path d="M145 218q12 4 17 14" fill="none" stroke="#dbe9ef" stroke-opacity=".55" stroke-width="3"/>
+<path d="M231 195v6m0 8v4m0 8v6m0 8v4m0 8v6m0 8v4m0 8v6m0 8v4m0 8v5" stroke="#adb3bb" stroke-opacity=".5" stroke-width="1.2"/>
+<path d="M247 186h18v87h-18q-8-4-8-12v-63q0-8 8-12z" fill="#11141a" stroke="#59616d" stroke-width="1.5"/>
+<path d="M252 194v69m5-70v71m5-70v69" stroke="#777f8a" stroke-opacity=".38" stroke-width="1.5"/>
+<!-- front glass, iris and fine focus rings -->
+<ellipse cx="165" cy="237" rx="27" ry="55" fill="#080a0e" stroke="#7b838e" stroke-width="2"/>
+<ellipse cx="157" cy="237" rx="21" ry="48" fill="url(#camGlass)" stroke="#c49a38" stroke-width="2.2"/>
+<ellipse cx="154" cy="237" rx="14" ry="34" fill="#09131b" stroke="#9aabb4" stroke-opacity=".48" stroke-width="1.2"/>
+<path d="M148 228q6-9 16-4l7 12q-4 11-14 10l-10-8z" fill="#060a0e" stroke="#687782" stroke-opacity=".72" stroke-width="1.2"/>
+<circle cx="156" cy="237" r="6" fill="#05090d" stroke="#b0c3cc" stroke-opacity=".42" stroke-width="1"/>
+<path d="M143 215q12 1 20 12" fill="none" stroke="#e2edf0" stroke-opacity=".62" stroke-width="3"/>
+<path d="M145 261q8 5 15 3" fill="none" stroke="#8da4af" stroke-opacity=".42" stroke-width="1.4"/>
 <g class="focus-ring" fill="none" stroke="url(#camGold)" stroke-width="2">
 <ellipse cx="185" cy="237" rx="5" ry="44" opacity=".9"/>
 <path d="M183 196v7m0 68v7M183 224v4m0 18v4" stroke-width="3"/>
@@ -432,16 +448,28 @@ html[dir="rtl"] #wBack span[aria-hidden]{display:inline-block;transform:scaleX(-
 <circle class="rec-light" cx="584" cy="205" r="3.5" fill="#ff5b55"/>
 </g>
 <rect x="534" y="279" width="27" height="7" rx="3.5" fill="#07090d" stroke="#58606b"/>
+<!-- top exposure dial and shutter button -->
+<circle cx="572" cy="148" r="11" fill="#11141a" stroke="#858d97" stroke-width="1.7"/>
+<circle cx="572" cy="148" r="7" fill="url(#camTop)" stroke="#414853"/>
+<path d="M572 138v4m0 12v4m-10-10h4m12 0h4m-17-7 3 3m11 8 3 3m0-14-3 3m-11 8-3 3" stroke="#a7adb4" stroke-opacity=".7" stroke-width="1"/>
+<rect x="601" y="139" width="17" height="8" rx="4" fill="#101319" stroke="#9299a2" stroke-width="1.5"/>
+<circle cx="608" cy="142.5" r="1.8" fill="url(#camGold)"/>
+<!-- shoulder seam and strap lugs -->
+<path d="M344 160v-7q0-4 4-4h20m222 0h17q5 0 5 5v7" fill="none" stroke="#6a727e" stroke-width="2"/>
+<rect x="305" y="173" width="12" height="20" rx="3" fill="url(#camTop)" stroke="#626a76"/>
+<rect x="669" y="177" width="11" height="19" rx="3" fill="url(#camTop)" stroke="#626a76"/>
 <!-- control cluster and record button -->
-<circle cx="625" cy="185" r="10" fill="#222731" stroke="#737b88" stroke-width="1.5"/>
+<circle cx="625" cy="185" r="10" fill="#222731" stroke="#858d98" stroke-width="1.5"/>
 <circle cx="625" cy="185" r="3" fill="url(#camGold)"/>
-<rect x="625" y="207" width="27" height="8" rx="4" fill="#272c36" stroke="#59616d"/>
-<rect x="625" y="225" width="27" height="8" rx="4" fill="#272c36" stroke="#59616d"/>
-<circle cx="629" cy="259" r="7" fill="#11151b" stroke="#737b88" stroke-width="1.4"/>
+<rect x="625" y="207" width="27" height="8" rx="4" fill="#272c36" stroke="#69717c"/>
+<rect x="625" y="225" width="27" height="8" rx="4" fill="#272c36" stroke="#69717c"/>
+<circle cx="629" cy="259" r="7" fill="#11151b" stroke="#858d98" stroke-width="1.4"/>
 <circle cx="629" cy="259" r="2.2" fill="url(#camGold)"/>
-<circle cx="639" cy="153" r="5" fill="#ff554f" class="rec-light" filter="url(#camGlow)"/>
-<rect x="354" y="151" width="32" height="7" rx="3.5" fill="url(#camGold)" opacity=".86"/>
-<path d="M359 171h42" stroke="#e5b84b" stroke-opacity=".56" stroke-width="2"/>
+<circle cx="624" cy="280" r="5" fill="#151920" stroke="#707984" stroke-width="1.2"/>
+<path d="M622 280h4m-2-2v4" stroke="#d4dae0" stroke-width=".9"/>
+<circle cx="639" cy="153" r="4.5" fill="#ff625b" class="rec-light" filter="url(#camGlow)"/>
+<rect x="354" y="151" width="32" height="7" rx="3.5" fill="url(#camGold)" opacity=".7"/>
+<path d="M359 171h42" stroke="#e5b84b" stroke-opacity=".42" stroke-width="1.5"/>
 <!-- base plate, mounting point and small lens indicator -->
 <path d="M354 343h259l23 17H333z" fill="url(#camTop)" stroke="#646c79" stroke-width="2"/>
 <path d="M381 360h202" stroke="url(#camGold)" stroke-opacity=".65" stroke-width="2"/>
