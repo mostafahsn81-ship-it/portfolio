@@ -169,7 +169,7 @@ footer{border-top:1px solid var(--ln);padding:48px 0 24px}
 body.lbopen{overflow:hidden}
 .lbc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap}
 .lbc span{color:var(--mu);font-size:14px}
-.lbclose{position:absolute;top:16px;inset-inline-end:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.08);font-size:18px}
+.lbclose{position:absolute;top:calc(12px + env(safe-area-inset-top, 0px));inset-inline-end:calc(12px + env(safe-area-inset-right, 0px));z-index:4;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(9,9,11,.84);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.42)}
 .bokeh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 #gear{position:relative;overflow:hidden;border-block:1px solid var(--ln)}
 #gear .wrap{position:relative;z-index:1}
@@ -295,7 +295,7 @@ html[data-theme="light"] .wbar{background:rgba(255,255,255,.88)}
 .wcount{color:var(--mu);font-size:13px;white-space:nowrap}
 .wbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;border:1px solid var(--ln);background:transparent;font-size:13px;font-weight:600;white-space:nowrap}
 .wbtn:hover{border-color:var(--ac);color:var(--ac)}
-.wclose{padding:8px 12px;font-size:15px}
+.wclose{padding:0;font-size:16px;min-width:44px;min-height:44px;display:grid;place-items:center}
 html[dir="rtl"] #wBack span[aria-hidden]{display:inline-block;transform:scaleX(-1)}
 .wbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px 0 70px;-webkit-overflow-scrolling:touch}
 .wgrid{columns:3 250px;column-gap:14px}
@@ -518,7 +518,7 @@ html[dir="rtl"] #wBack span[aria-hidden]{display:inline-block;transform:scaleX(-
 <div class="wbar"><button class="wbtn" id="wBack" type="button"><span aria-hidden="true">←</span><span data-i="back">Back</span></button><h3 id="wTitle"></h3><button class="wbtn wclose" id="wClose" type="button" aria-label="Close">✕</button></div>
 <div class="wbody" id="wBody"><div class="wrap"><p class="wnote" id="wNote" hidden></p><div class="grid wgrid" id="wgrid"></div><div class="wempty" id="wEmpty" hidden></div></div></div>
 </div>
-<div class="lb" id="lb"><button class="lbclose" id="lbclose" aria-label="Close">&#10005;</button><div class="lbx" id="lbx"><button class="lbnav prev" id="lbprev" type="button" aria-label="Previous photo">&#10094;</button><img alt=""><video id="lbvid" controls playsinline preload="none" hidden></video><button class="lbnav next" id="lbnext" type="button" aria-label="Next photo">&#10095;</button><div class="lbc"><span id="lbcat"></span><a class="btn sm" id="lbreq" href="#" target="_blank" rel="noopener" data-i="reqSimilar">Request similar work</a></div></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo and video viewer"><button class="lbclose" id="lbclose" type="button" aria-label="Close photo or video">&#10005;</button><div class="lbx" id="lbx"><button class="lbnav prev" id="lbprev" type="button" aria-label="Previous photo">&#10094;</button><img alt=""><video id="lbvid" controls playsinline preload="none" hidden></video><button class="lbnav next" id="lbnext" type="button" aria-label="Next photo">&#10095;</button><div class="lbc"><span id="lbcat"></span><a class="btn sm" id="lbreq" href="#" target="_blank" rel="noopener" data-i="reqSimilar">Request similar work</a></div></div></div>
 
 <script>
 const CONFIG = {
@@ -574,7 +574,7 @@ cats:{Weddings:"أفراح",Birthdays:"أعياد ميلاد",Events:"إيفنت
 };
 
 /* ---------- Work: one folder per section under assets/portfolio/<folder>/ ---------- */
-const BUILD = "2026-12-26-5";
+const BUILD = "2026-12-30-1";
 const REPO = {owner:"mostafahsn81-ship-it", name:"portfolio", branch:"main", root:"assets/portfolio/"};
 const SECTIONS = [
   {id:"weddings", folder:"weddings", en:"Wedding", ar:"أفراح", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.4" r="4.4"/><circle cx="14.8" cy="14.4" r="4.4"/><path d="M12 4.2l1.9 2.6h-3.8z"/></svg>'},
@@ -615,7 +615,7 @@ const groupItems = id => subsOf(id).reduce((out, s) => out.concat(withSec(s, lea
 const allItems = () => leafOrder().reduce((out, s) => out.concat(withSec(s, leafItems(s.id))), []);
 const curatedItems = per => leafOrder().reduce((out, s) => out.concat(withSec(s, leafItems(s.id).slice(0, per))), []);
 const findSub = (parentId, slug) => subsOf(parentId).find(s => s.slug === slug);
-let lbItems = [], lbI = 0, lbOpener = null, swiped = false;
+let lbItems = [], lbI = 0, lbOpener = null, swiped = false, lbClosing = false, currentWorldItems = [];
 
 function pretty(base){
   const n = String(base).replace(/\.[^.]+$/, "").replace(/^\d+\s*[-_. ]\s*/, "").replace(/[-_]+/g, " ").trim();
@@ -744,7 +744,7 @@ function openWorld(path, opts){
   document.body.classList.add("wopen");
   setInert(true);
   $("#wBody").scrollTop = 0;
-  if (!(opts && opts.fromPop)) { try { history.pushState({w: worldPath.join("/")}, "", "#/" + worldPath.join("/")); } catch(e){} }
+  if (!(opts && opts.fromPop)) { try { history.pushState({w: worldPath.join("/"), worldPushed: true}, "", "#/" + worldPath.join("/")); } catch(e){} }
   setTimeout(() => { const b = $("#wBack"); if (b) b.focus({preventScroll: true}); }, 80);
 }
 function closeWorld(fromPop){
@@ -755,7 +755,7 @@ function closeWorld(fromPop){
   document.body.classList.remove("wopen");
   setInert(false);
   worldPath = null;
-  if (!fromPop) { try { if (history.state && history.state.w) history.back(); else history.replaceState(null, "", location.pathname + location.search); } catch(e){} }
+  if (!fromPop) { try { if (history.state && history.state.w && history.state.worldPushed !== false) history.back(); else history.replaceState(null, "", location.pathname + location.search); } catch(e){} }
 }
 function goBackWorld(){
   if (worldPath && worldPath.length > 1){ try { history.back(); return; } catch(e){} }
@@ -763,6 +763,7 @@ function goBackWorld(){
 }
 function renderWorld(path, keepScroll){
   path = path || [];
+  currentWorldItems = [];
   const id = path[0], top = id === "all" ? null : SECTIONS.find(s => s.slug === id && !s.parent);
   const body = $("#wBody"), g = $("#wgrid"), em = $("#wEmpty"), note = $("#wNote"), y = keepScroll ? body.scrollTop : 0;
   let title = "", count = 0, items = [], subCards = null, noteText = "";
@@ -803,6 +804,7 @@ function renderWorld(path, keepScroll){
     return;
   }
   g.className = "grid wgrid";
+  currentWorldItems = items;
   em.hidden = items.length > 0;
   em.textContent = T[lang].emptySec;
   items.forEach((it, i) => {
@@ -830,12 +832,27 @@ function renderWorld(path, keepScroll){
 }
 
 /* ---------- slides (lightbox) ---------- */
-function openLb(items, i, opener){
-  lbItems = items || []; lbI = i || 0;
+function openLb(items, i, opener, opts){
+  const lb = $("#lb"), alreadyOpen = lb.classList.contains("on");
+  lbItems = items || []; lbI = Number.isInteger(i) ? i : 0;
   lbOpener = opener || document.activeElement;
   if (!lbItems.length) return;
+  if (!alreadyOpen && !(opts && opts.fromPop)){
+    try {
+      const s = history.state && typeof history.state === "object" ? Object.assign({}, history.state) : {};
+      if (worldPath){
+        if (s.worldPushed === undefined) s.worldPushed = !!(s.w && s.w === worldPath.join("/"));
+        s.w = worldPath.join("/");
+        history.replaceState(s, "", location.href);
+      }
+      s.lb = true; s.lbI = lbI;
+      history.pushState(s, "", location.href);
+    } catch(e){}
+  }
+  lbClosing = false;
   paintLb();
-  $("#lb").classList.add("on");
+  lb.classList.add("on");
+  lb.setAttribute("aria-hidden", "false");
   document.body.classList.add("lbopen");
   $("#lbclose").focus({preventScroll: true});
 }
@@ -859,12 +876,20 @@ function paintLb(){
   const multi = lbItems.length > 1;
   $("#lbprev").hidden = !multi; $("#lbnext").hidden = !multi;
 }
-function closeLb(){
-  $("#lb").classList.remove("on");
+function closeLb(fromPop){
+  const lb = $("#lb");
+  if (!lb || !lb.classList.contains("on")) return;
+  if (!fromPop && history.state && history.state.lb){
+    if (lbClosing) return;
+    lbClosing = true;
+    try { history.back(); return; } catch(e){ lbClosing = false; }
+  }
+  lb.classList.remove("on");
+  lb.setAttribute("aria-hidden", "true");
   document.body.classList.remove("lbopen");
   const vd = $("#lbvid"); if (vd){ vd.pause(); vd.removeAttribute("src"); vd.hidden = true; }
   if (lbOpener && lbOpener.isConnected) lbOpener.focus({preventScroll: true});
-  lbOpener = null;
+  lbOpener = null; lbClosing = false;
 }
 function stepLb(d){
   if (lbItems.length < 2) return;
@@ -881,7 +906,23 @@ addEventListener("hashchange", () => {
   if (p && (!worldPath || worldPath.join("/") !== p.join("/"))) openWorld(p, {fromPop: true});
   else if (!p && worldPath) closeWorld(true);
 });
-addEventListener("popstate", e => { const p = e.state && e.state.w ? pathFromSlugs(e.state.w.split("/")) : null; if (p) openWorld(p, {fromPop: true}); else closeWorld(true); });
+addEventListener("popstate", e => {
+  const state = e.state || {}, p = state.w ? pathFromSlugs(String(state.w).split("/")) : null;
+  if (state.lb){
+    if (p && (!worldPath || worldPath.join("/") !== p.join("/"))) openWorld(p, {fromPop: true});
+    const items = currentWorldItems.length ? currentWorldItems : lbItems;
+    const rawIndex = Number(state.lbI), index = Number.isInteger(rawIndex) ? Math.max(0, Math.min(rawIndex, items.length - 1)) : lbI;
+    const isOpen = $("#lb").classList.contains("on");
+    if (items.length && (!isOpen || index !== lbI)){
+      const figures = $("#wgrid") ? $("#wgrid").querySelectorAll("figure") : [];
+      openLb(items, index, figures[index] || null, {fromPop: true});
+    }
+    return;
+  }
+  if ($("#lb").classList.contains("on")) closeLb(true);
+  if (p){ if (!worldPath || worldPath.join("/") !== p.join("/")) openWorld(p, {fromPop: true}); }
+  else closeWorld(true);
+});
 (function(){ const m = location.hash.match(/#\/([a-z-]+(?:\/[a-z-]+)?)/); const p = m ? pathFromSlugs(m[1].split("/")) : null; if (p) setTimeout(() => openWorld(p, {fromPop: true}), 60); })();
 loadWorks();
 
@@ -957,8 +998,8 @@ function setLang(l){
 }
 
 $("#lang").onclick = () => setLang(lang === "en" ? "ar" : "en");
-$("#lb").onclick = e => { if (swiped){ swiped = false; return; } if (!e.target.closest("#lbx")) closeLb(); };
-$("#lbclose").onclick = closeLb;
+$("#lb").onclick = e => { if (swiped){ swiped = false; return; } if (e.target === e.currentTarget) closeLb(); };
+$("#lbclose").onclick = e => { e.stopPropagation(); closeLb(); };
 $("#lbprev").onclick = e => { e.stopPropagation(); stepLb(-1); };
 $("#lbnext").onclick = e => { e.stopPropagation(); stepLb(1); };
 /* Swipe left/right on touch screens moves through the gallery the same way the arrows do. */
