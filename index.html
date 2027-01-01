@@ -586,7 +586,7 @@ cats:{Weddings:"أفراح",Birthdays:"أعياد ميلاد",Events:"إيفنت
 };
 
 /* ---------- Work: one folder per section under assets/portfolio/<folder>/ ---------- */
-const BUILD = "2027-01-01-3";
+const BUILD = "2027-01-02-1";
 const REPO = {owner:"mostafahsn81-ship-it", name:"portfolio", branch:"main", root:"assets/portfolio/"};
 const SECTIONS = [
   {id:"weddings", folder:"weddings", en:"Wedding", ar:"أفراح", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.4" r="4.4"/><circle cx="14.8" cy="14.4" r="4.4"/><path d="M12 4.2l1.9 2.6h-3.8z"/></svg>'},
@@ -597,13 +597,14 @@ const SECTIONS = [
   {id:"ai", folder:"ai-work", en:"AI work", ar:"أعمال AI", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 3.6l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9L4.6 10.4l4.9-1.9z"/><path d="M18.4 15.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></svg>'},
   {id:"electrical", folder:"products/electrical", en:"Electrical", ar:"كهربائيات", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.6L4.8 14h6.2l-1.4 7.4L19.2 10h-6.4z"/></svg>'},
   {id:"home", folder:"products/home", en:"Home", ar:"منزلي", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.6a1 1 0 0 1-1 1h-4.6v-5.8H9.6v5.8H5a1 1 0 0 1-1-1z"/></svg>'},
+  {id:"stainless", folder:"products/stainless", en:"Stainless Steel", ar:"ستانلس ستيل", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 10.4h13.2v6.2a3.6 3.6 0 0 1-3.6 3.6H8a3.6 3.6 0 0 1-3.6-3.6z"/><path d="M17.6 11.6h1.8a2 2 0 0 1 0 4h-1.8"/><path d="M7.2 10.4V7.6h7.6v2.8"/><path d="M9 4.6h4"/></svg>'},
   {id:"toys", folder:"products/toys", en:"Toys", ar:"ألعاب", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="8.5" y="13" width="7" height="7" rx="1.6"/></svg>'},
   {id:"cosmetics", folder:"products/cosmetics", en:"Cosmetics", ar:"مستحضرات تجميل", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6v-7H9z"/><path d="M9.8 14V8.6h4.4V14"/><path d="M10.6 8.6V4.2h2.8v4.4"/></svg>'},
   {id:"fashion", folder:"products/fashion", en:"Fashion", ar:"أزياء", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.4a2 2 0 1 1 2.2-2"/><path d="M12 6.4v2.2l8.2 6.2H3.8L12 8.6"/></svg>'},
   {id:"sport", folder:"products/sport", en:"Sport", ar:"رياضة", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M20 9v6"/><path d="M8 12h8"/></svg>'},
   {id:"reels", folder:"reels", en:"Reels", ar:"ريلز", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3.4"/><path d="M10.4 9.4l4.8 2.6-4.8 2.6z"/></svg>', video:true}
 ];
-const SLUGS = {weddings:"wedding", birthdays:"birthdays", events:"events", medical:"medical", academic:"academic", ai:"ai-work", electrical:"electrical", home:"home", toys:"toys", cosmetics:"cosmetics", fashion:"fashion", sport:"sport", reels:"reels"};
+const SLUGS = {weddings:"wedding", birthdays:"birthdays", events:"events", medical:"medical", academic:"academic", ai:"ai-work", electrical:"electrical", home:"home", stainless:"stainless", toys:"toys", cosmetics:"cosmetics", fashion:"fashion", sport:"sport", reels:"reels"};
 SECTIONS.forEach(s => {
   s.slug = SLUGS[s.id] || s.id;
   if (s.folder && s.folder.indexOf("products/") === 0) s.parent = "product";
