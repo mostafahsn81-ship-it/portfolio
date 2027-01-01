@@ -586,7 +586,7 @@ cats:{Weddings:"أفراح",Birthdays:"أعياد ميلاد",Events:"إيفنت
 };
 
 /* ---------- Work: one folder per section under assets/portfolio/<folder>/ ---------- */
-const BUILD = "2027-01-01-2";
+const BUILD = "2027-01-01-3";
 const REPO = {owner:"mostafahsn81-ship-it", name:"portfolio", branch:"main", root:"assets/portfolio/"};
 const SECTIONS = [
   {id:"weddings", folder:"weddings", en:"Wedding", ar:"أفراح", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.4" r="4.4"/><circle cx="14.8" cy="14.4" r="4.4"/><path d="M12 4.2l1.9 2.6h-3.8z"/></svg>'},
@@ -681,15 +681,19 @@ function applyWorks(paths){
   WORKS_READY = true;
   render();
 }
-function wcache(){ try{ const o = JSON.parse(localStorage.getItem("mh-works") || "null"); return o && o.paths ? o : null; }catch(e){ return null; } }
-function wstore(paths){ try{ localStorage.setItem("mh-works", JSON.stringify({paths: paths, at: Date.now()})); }catch(e){} }
+/* The cached tree is tied to the build, so a new publish always starts from a clean list
+   instead of re-drawing folders and files that were deleted in the meantime. */
+const WKEY = "mh-works-" + BUILD;
+try{ localStorage.removeItem("mh-works"); }catch(e){}
+function wcache(){ try{ const o = JSON.parse(localStorage.getItem(WKEY) || "null"); return o && o.paths ? o : null; }catch(e){ return null; } }
+function wstore(paths){ try{ localStorage.setItem(WKEY, JSON.stringify({paths: paths, at: Date.now()})); }catch(e){} }
 function loadWorks(){
   const cached = wcache();
   if (cached) applyWorks(cached.paths);
   if (cached && Date.now() - (cached.at || 0) < 120000) return;
   fetch("https://api.github.com/repos/" + REPO.owner + "/" + REPO.name + "/git/trees/" + REPO.branch + "?recursive=1", {headers: {Accept: "application/vnd.github+json"}})
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { const paths = (j.tree || []).filter(t => t.type === "blob").map(t => t.path); wstore(paths); applyWorks(paths); })
+    .then(j => { const paths = (j.tree || []).filter(t => t.type === "blob").map(t => t.path); wstore(paths); applyWorks(paths); if (j.truncated) setTimeout(loadWorks, 60000); })
     .catch(() => {
       if (cached) return;
       fetch("assets/works.json", {cache: "no-store"}).then(r => r.ok ? r.json() : Promise.reject(0))
@@ -937,6 +941,16 @@ addEventListener("popstate", e => {
 });
 (function(){ const m = location.hash.match(/#\/([a-z-]+(?:\/[a-z-]+)?)/); const p = m ? pathFromSlugs(m[1].split("/")) : null; if (p) setTimeout(() => openWorld(p, {fromPop: true}), 60); })();
 loadWorks();
+
+/* If a cached list points at a file that was deleted since, refresh the list once per session
+   instead of leaving a broken card on screen. */
+document.addEventListener("error", function(e){
+  const t = e.target;
+  if (!t || t.tagName !== "IMG") return;
+  try { if (sessionStorage.getItem("mh-stale-fix")) return; sessionStorage.setItem("mh-stale-fix", "1"); } catch(_){ return; }
+  try { localStorage.removeItem(WKEY); } catch(_){}
+  setTimeout(function(){ location.reload(); }, 120);
+}, true);
 
 /* A phone holding an older cached copy reloads itself once when a newer build is live. */
 (function(){
